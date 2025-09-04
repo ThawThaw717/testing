@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            padding:0;
+            box-sizing: border-box;
+           
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed pink;
+            margin:  30px ;
+            padding: 30px;
+            background-color: antiquewhite;
+            box-shadow: inset 0px 0px 20px pink;
+        }
+        .box{
+            border: 1px solid gold;
+            justify-content: flex-start;
+        }
+        input{
+            padding:10px 25px;
+            border:1px solid rgb(78, 36, 53);
+            border-radius:10px;
+            outline:none;
+            font-size: 15px;
+            background-color: rgb(245, 179, 239);
+        }
+        input:focus{
+            border-color: #552453;
+            box-shadow: 0 0 10px rgb(196, 166, 196);
+        }
+        button:hover{
+            color:rgb(151, 114, 124);
+            transform:scale(1.1);
+        }
+       h2{
+        color: rgb(80, 50, 50)
+       }
+       p{
+        color: rgb(187, 138, 16)
+       }
+       @media(max-width: 768px){
+        h2{
+            font-size: 2rem;
+        }
+       }
+       @media(max-width: 769px){
+        h2{
+            font-size: 20px;
+        }
+        input{
+            padding:5px 15px;
+            border-radius: 5px;
+        }
+       }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Check JavaScript split()</</h2>
+        <input type="text" placeholder="Type something..."  id="text">
+        <button id="btn" onclick="Split()">Split</button>
+   
+        <div id="box"></div>
+    </div>
+    <script>
+        function Split(){
+            
+            const input = document.getElementById('text');
+            const p=document.createElement('p');
+            const divBox = document.getElementById('box')
+            const inputValue= input.value;
+            const words = inputValue.split(" ");      
+            p.textContent="Words: " + words.join(', ');
+            divBox.appendChild(p);
+            input.value=" ";
+        }
+    
+    </script>
+</body>
+</html>

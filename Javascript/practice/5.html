@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="item-list">
+        <li class="list-item">Milk</li>
+        <li class="list-item">Eggs</li>
+      </ul>
+      
+      <input type="text" id="item-input" placeholder="Add item..." />
+      <button id="add-btn">+</button>
+      <button id="remove-btn">-</button>
+      <script>
+            const input = document.getElementById('item-input');
+            const addBtn = document.getElementById('add-btn');
+            const removeBtn = document.getElementById('remove-btn');
+            const list = document.getElementById('item-list');
+
+        let editingItem = null;
+
+        // Add or Update Item
+        addBtn.addEventListener('click', () => {
+        const value = input.value.trim();
+            if (value === '') return;//if user put the space(empty),ask the value the next time
+            //if(!value)return;
+        if (editingItem) {
+            editingItem.textContent = value;
+            editingItem = null;//To do reset when you have updatec
+        } else {
+            const li = document.createElement('li');
+            li.textContent = value;
+            li.classList.add('list-item');
+            list.appendChild(li);
+        }
+        input.value = '';
+        });
+
+        // Select item to edit
+        list.addEventListener('click', (e) => {
+            if (e.target.tagName === 'LI') {
+            input.value = e.target.textContent;
+            editingItem = e.target;
+        }
+        });
+
+        // Remove selected item
+        removeBtn.addEventListener('click', () => {
+            if (editingItem) {
+            list.removeChild(editingItem);
+            editingItem = null;
+            input.value = '';
+        }
+        });
+
+      </script>
+</body>
+</html>

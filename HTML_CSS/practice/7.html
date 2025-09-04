@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height:100vh;
+        }
+        .container{
+            position:relative;
+            border: 2px solid black;
+            width:400px;
+            height: 300px;
+            border-radius: 20px;
+        }
+        .round{
+            position: absolute;
+            top:200px;
+            left:20px;
+            background-image: linear-gradient(to bottom right, rgb(211, 32, 157) ,blueviolet); 
+            background-image: radial-gradient(top, rgb(211, 32, 157) ,blueviolet );
+            border-radius: 50%;
+            width:50px;
+            height: 50px;
+            box-shadow:  1px 1px 5px gray ;
+            animation: bounceMove 1.1s ease-in-out infinite ;
+        }
+        .shadow{
+            position:absolute;
+            top:250px;
+            left:20px;
+            background-color: gray;
+            width:60px;
+            height:20px;
+            border-radius: 50%;
+        }
+        @keyframes bounceMove{
+            0%{transform: translate(0,0);}
+            10%{transform: translate(30px,-30px);}
+            20%{transform: translate(60px,-60px);}
+            30%{transform: translate(90px,-90px);}
+            40%{transform: translate(120px,-120px);}
+           
+            60%{transform: translate(180px,-120px);}
+            70%{transform: translate(210px,-90px);}
+            80%{transform: translate(240px,-60px);}
+            90%{transform: translate(270px,-30px);}
+            100%{transform: translate(300px,0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="round"></div>
+        <div class="shadow"></div>
+    </div>
+</body>
+</html

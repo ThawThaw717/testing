@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic 2x2 CSS Grid</title>
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-columns: 200px 200px;
+            grid-template-rows: 150px 150px;
+            gap: 10px;
+            background-color: #e3f2fd;
+            padding: 10px;
+            border: 2px solid #0288d1;
+            border-radius: 8px;
+        }
+
+        .grid-item {
+            background-color: #03a9f4;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .container{
+            display: grid;
+            background-color: lightblue;
+            border:2px solid blue;
+            padding:10px;
+            gap: 10px;
+            border-radius: 8px;
+            grid-template-columns: 200px 200px;
+            grid-template-rows: 150px 150px;
+        }
+        .item{
+            background-color: blue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <h2>Basic 2x2 CSS Grid</h2>
+    <div class="grid-container">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+    </div>
+    <br><br>
+    <div class="container">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+</body>
+</html>

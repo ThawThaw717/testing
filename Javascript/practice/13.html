@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /*//try catch 
+            try{
+                let result = myFun();
+                console.log('This line wont run')
+            } catch(error){
+                console.log("Something went wrong:", error.message)
+            }
+    
+        //regular expression / /
+         const regex = /cat/
+         console.log(regex.test("My cat is cute"));// true*/
+
+         //try catch
+            try{
+                let result = myFun();
+                console.log('This line wont run')
+            }catch(error){
+                console.log("something went wrong:", error.message)
+            }
+        
+            //regular expression / /
+            const regex = /cat/
+            console.log(regex.test("My cat is cute"));//true 
+
+            const word = "hello";
+            const letters = Array.from(word);
+            document.write(letters); // ['h', 'e', 'l', 'l', 'o']
+        </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On/Off old style and modern style</title>
+</head>
+<body>
+
+    <div id="light">The Light bulb is off</div><br>
+    <button onclick="applySwitch()">Switch</button>
+    
+    
+    
+    
+    <div>light<span id="onOff">off</span></div>
+    <button onclick="applyOnOff()">On/Off</button>
+    <script>
+        /*let isRaining = true;
+        let isSunny = false; //No it is not sunny
+        let isOn=false;
+        const onOff=document.getElementById('onOff');
+        
+        function applyOnOff(){
+        if(isOn){
+            onOff.textContent= "on"
+            let isOn=false;
+        }else{
+            onOff.textContent=" off";
+            isOn=true;
+        }
+        }*/
+
+
+        const onOff=document.getElementById('onOff');
+        const light=document.getElementById('light');
+
+        let isOn =false;
+        funtion applySwitch(){
+            isOn =!isOn; 
+            // var =? "true output" : "false output"
+            light.innerHTML =isOn ? "Light<i> on </i>" : "Light<i> off </i>"
+        }
+    </script>
+</body>
+</html>

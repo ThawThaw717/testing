@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box"></div>
+    <h1>Shopping list</h1>
+    <ul class="shopping-list">
+        <li>Milk</li>
+        <li>Tea</li>
+        <!--a comment when you write by lastChild-->
+    </ul>
+    <input type="text" id="new-item">
+    <button id="btn">Add</button>
+    <button id="removeBtn">Remove</button>
+
+
+    <script>
+        let p=document.createElement("p");//notice the word "create"
+        p.textContent="First paragraph";
+        p.style.backgroundColor="yellow"
+
+        let header= document.createElement("h1");
+        header.textContent="To do list";
+
+        //document.getElementById('box').appendChild(header)
+        //document.getElementById('box').appendChild(p);
+        //not to overlap
+        let divBox= document.getElementById('box');
+        divBox.appendChild(header);
+        divBox.appendChild(p);
+
+
+        const addButton= document.getElementById('btn')
+        const ul=document.querySelector('.shopping-list');
+        
+        addButton.addEventListener('click', ()=>{
+            /*let secondPara=document.createElement('p');
+            secondPara.textContent="Second Paragraph";
+            secondPara.style.color="green";
+            secondPara.style.backgroundColor="pink";
+            divBox.appendChild(secondPara);//want to appear in div*/
+            //This appear the text written directly
+
+            const secondPara=document.createElement('p');
+            const input=document.querySelector("#new-item")
+            /*//alert(input.value); show the value of input by alert
+            secondPara.textContent= input.value;
+            divBox.appendChild(secondPara);
+            input.value="";//not to show the same text in input box again */
+
+            
+            //const ul=document.querySelector('.shopping-list');
+            //need to shift outside of add click fun because it is associated with both add and remove buttons
+            const li=document.createElement("li");
+            li.textContent=input.value;
+            ul.appendChild(li);
+            input.value='';
+        })
+
+
+            const removeBtn=document.getElementById('removeBtn');
+            removeBtn.addEventListener('click', ()=>{
+            //alert("remove sth");
+            //divBox.removeChild(p);
+            //ul.removeChild(ul.lastElementChild);
+            if(ul.lastElementChild){
+                ul.removeChild(ul.lastElementChild);
+            }else{
+                alert('no item left')
+            }
+        })
+        
+ </script>
+</body>
+</html>

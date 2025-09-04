@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .ball{
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;;
+            border-radius: 50%;
+            position: absolute;
+            transition: all 1s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        #toggle{
+            display: none;
+        }
+        label{
+            background-color: lightblue;
+            padding: 10px 25px;
+            border-radius: 5px;
+            position: absolute;
+            top: 130px;
+            left:80px;
+            
+        }
+        #toggle:checked ~ .ball{
+            border-radius: 0px;
+            background-color: lightcoral;
+            transform: translate(100px, 200px) rotate(3600deg);;
+        }
+        
+        
+        
+        .frame{
+            width: 120px;
+            height: 120px;
+            border: 2px solid lightblue;;
+            position: absolute;
+            transform: translate(100px, 200px);
+            
+            
+            
+        }
+</style>
+</head>
+<body>
+    <input type="checkbox" id="toggle"/>
+    <label for="toggle" id="btn">Click</label>
+    <div class="ball">Move</div>
+    <div class="frame"></div>
+  
+</body>
+</html>

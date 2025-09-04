@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            font-family: "Bitter",sans-serif;
+        }
+        body{
+            background: linear-gradient(to bottom, rgb(130, 207, 130) ,rgb(167, 167, 245));
+            color:#333;
+        }
+        .container{
+            max-width: 1200px;            
+            margin:0 auto;
+            padding:2rem;
+        }
+        /* ============= Grid stystem ==============*/
+        .grid-12{
+            display: grid;
+            grid-template-columns: repeat(12,1fr);
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        /* =====NavBar=====*/
+        .nav_title{
+            grid-column: span 4;
+            font-size: 2.2rem;
+            color:rgb(51, 82, 82);
+        }
+        .nav-links{
+            grid-column: span 8;
+            display: flex;
+            justify-content: flex-end;
+            font-weight: bolder;
+            gap: 3rem;
+            
+        }
+        .nav-links a{
+            text-decoration: none;
+            color:rgb(51, 95, 124);
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+        }
+        .nav-links a:hover{
+            color: red;
+            transform: scale(1.2);
+        }
+        /*  ============= Hero Section ============*/
+       
+        .hero img{
+            grid-column: span 6;
+            width:100%;
+            height:400px;
+            object-fit:cover;
+            border-radius: 10px;
+            box-shadow: 0 8px 50px rgba(0,0,0,0.2);
+            transition: all 0.3s ease-in;
+        }
+        .hero img:hover{
+            transform: scale(1.05);
+            box-shadow: 0 8px 50px rgba(191,191,6,0.4);
+        }
+        /* ========Gallery Section ===== */
+        .gallery img{
+            width: 100%;
+            height:300px;
+            object-fit: cover;
+            grid-column: span 3;
+            border-radius: 10px;
+            transition: all 0.3s ease-in-out;
+        }
+        .gallery img:hover{
+            transform:scale(1.05);
+            box-shadow:  0 8px 50px rgba( 252, 66, 4,0.4);
+        }
+
+        .footer{
+            text-align: center;
+            color: #555;
+            padding: 2rem 0;
+        }
+        /* ======= Tablet Size=======*/
+        @media (max-width:768px){
+            .nav_title{
+                font-size: 2rem;
+            }
+            .nav-links a{
+                font-size: 1.1rem;
+            }
+            
+            .hero img{
+                grid-column: span 6;
+            }
+        }
+        /* ======= Phone Size ========= */
+        @media (max-width: 479px){
+             .nav_title{
+                font-size: 1.7rem;
+            }
+            .nav-links a{
+                font-size: 1rem;
+            }
+            .gallery img{
+                grid-column:span 12;
+            }
+            .hero img{
+                grid-column:span 12;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ======Navbar======= -->
+        <div class=" navbar grid-12">
+            <h1 class="nav_title">Nature Bizz</h1>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+
+        <!-- ===== Hero Image ===== -->
+        <div class="hero grid-12">
+            <img src="https://th.bing.com/th/id/R.cd31be3bd635b4ad79d32830e4b04bc5?rik=e1M7HA%2fYdAbuog&riu=http%3a%2f%2fsecretgarden.ro%2fcdn%2fshop%2fproducts%2fJasminum_sambac.jpg%3fv%3d1677158120&ehk=geYG6iBhb6QrjBHwqLXmM1y8%2bPeJU%2frIz4r3RRowK2g%3d&risl=&pid=ImgRaw&r=0" alt="nature1">
+            <img src="https://th.bing.com/th/id/OIP.NIYr366ouZOkVGtRzShAcgHaHa?rs=1&pid=ImgDetMain" alt="nature2">
+        </div>
+
+        <!-- ====== Gallery Image ======-->
+         <div class="gallery grid-12">
+            <img src="https://th.bing.com/th/id/R.cd31be3bd635b4ad79d32830e4b04bc5?rik=e1M7HA%2fYdAbuog&riu=http%3a%2f%2fsecretgarden.ro%2fcdn%2fshop%2fproducts%2fJasminum_sambac.jpg%3fv%3d1677158120&ehk=geYG6iBhb6QrjBHwqLXmM1y8%2bPeJU%2frIz4r3RRowK2g%3d&risl=&pid=ImgRaw&r=0" alt="nature1">
+            <img src="https://th.bing.com/th/id/OIP.NIYr366ouZOkVGtRzShAcgHaHa?rs=1&pid=ImgDetMain" alt="nature2">
+            <img src="https://th.bing.com/th/id/R.cd31be3bd635b4ad79d32830e4b04bc5?rik=e1M7HA%2fYdAbuog&riu=http%3a%2f%2fsecretgarden.ro%2fcdn%2fshop%2fproducts%2fJasminum_sambac.jpg%3fv%3d1677158120&ehk=geYG6iBhb6QrjBHwqLXmM1y8%2bPeJU%2frIz4r3RRowK2g%3d&risl=&pid=ImgRaw&r=0" alt="nature1">
+            <img src="https://th.bing.com/th/id/OIP.NIYr366ouZOkVGtRzShAcgHaHa?rs=1&pid=ImgDetMain" alt="nature2">
+            <img src="https://th.bing.com/th/id/R.d2b33102550e400257168a58508241c8?rik=M0eZnn50qKv%2fAw&pid=ImgRaw&r=0&sres=1&sresct=1">
+            <img src="https://th.bing.com/th/id/OIP.rNURBZzF9Xl0fcZBiaEEDgHaE8?w=576&h=384&rs=1&pid=ImgDetMain">
+            <img src="https://th.bing.com/th/id/OIP.Lt6o2AHi23F_JGMuVX0-fgHaEo?w=1920&h=1200&rs=1&pid=ImgDetMain">
+            <img src="https://th.bing.com/th/id/OIP._puU61wfs_utA7OUROuiUgHaE8?w=1920&h=1280&rs=1&pid=ImgDetMain">
+         </div>
+         <div class="footer">
+            <p>&copy; 2025 Nature Bliss, All rights reserved</p>
+         </div>
+    </div>
+</body>
+</html>

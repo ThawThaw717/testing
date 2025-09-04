@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Categorizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 30px;
+        }
+        .container {
+            background-color: #fcecec;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .category {
+            margin-top: 20px;
+        }
+        .category img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+        .url, .text {
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Input Categorizer</h2>
+    <input type="file" id="fileInput">
+    <br>
+    <input type="text" id="inputBox" placeholder="Enter URL or text">
+    <button onclick="addInput()">Add</button>
+
+    <div class="category">
+        <h3>Images</h3>
+        <div id="imageCategory"></div>
+    </div>
+    <div class="category">
+        <h3>URLs</h3>
+        <div id="urlCategory"></div>
+    </div>
+    <div class="category">
+        <h3>Text</h3>
+        <div id="textCategory"></div>
+    </div>
+</div>
+
+<script>
+    // Choose file image preview
+    document.getElementById('fileInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                document.getElementById('imageCategory').appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function addInput() {
+        const input = document.getElementById('inputBox').value.trim();
+        if (!input) return;
+
+        // check if input is image URL
+        const isImageLink = input.match(/\.(jpeg|jpg|gif|png|bmp|webp)$/i) ||
+                            (input.startsWith('http') && (input.includes('bing') || input.includes('image')));
+
+        if (isImageLink) {
+            // Show in Images category
+            const img = document.createElement('img');
+            img.src = input;
+            document.getElementById('imageCategory').appendChild(img);
+
+            // Also show URL in URLs category
+            const div = document.createElement('div');
+            div.className = 'url';
+            div.textContent = input;
+            document.getElementById('urlCategory').appendChild(div);
+        } else if (input.startsWith('http')) {
+            // Only show in URLs
+            const div = document.createElement('div');
+
+div.className = 'url';
+            div.textContent = input;
+            document.getElementById('urlCategory').appendChild(div);
+        } else {
+            // Show in Text
+            const div = document.createElement('div');
+            div.className = 'text';
+            div.textContent = input;
+            document.getElementById('textCategory').appendChild(div);
+        }
+
+        // clear input
+        document.getElementById('inputBox').value = '';
+    }
+</script>
+</body>
+</html>
+
+
+---
+

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box{
+            width: 200px;
+            height: 200px;
+            background-color: lightcoral;
+            border: 2px solid black;
+            
+        }
+
+        .container{
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            align-items: center;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>Color Flasher Box</h1>
+    <div id="box" >Waiting...</div>
+    <button onclick="startFlashing()">Start Flashing</button>
+    <button onclick="stopFlashing()">Stop Flashing</button>
+    <script>
+        let intervalId;
+        const box=document.getElementById('box');
+        function getRandomColor(){
+            const colors=['red','green','orange','cyan','blue'];
+            const index=Math.random()*colors.length;
+            const random=Math.floor(index);
+            return colors[random];
+        }
+
+        
+        function startFlashing(){
+           
+            intervalId=setInterval(()=>{
+                box.style.backgroundColor=getRandomColor();
+                box.textContent="Flashing";
+            },1000);
+
+            setTimeout(()=>{
+                stopFlashing();
+                box.textContent="Auto Stopped";
+            },7000);
+        }
+
+        function stopFlashing(){
+            clearInterval(intervalId);
+            box.style.backgroundColor="lightgray";
+            box.textContent="Stopped!"
+        }
+    </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Shopping List</h1>
+    <ul class="shoppingList">
+        <li class="list-item">Milk</li>
+        <li class="list-item">Eggs</li>
+    </ul>
+    <input type="text" id="new-item">
+    <button id="add">Add</button>
+    <button id="remove">Remove</button>
+    <script>
+        const ul = document.querySelector('.shoppingList'); 
+        const add = document.getElementById('add'); 
+        const remove = document.getElementById('remove');
+        const input = document.querySelector("#new-item"); 
+        
+        
+        let editingItem = null; 
+        add.addEventListener('click', () => { 
+            
+            const value = input.value.trim();
+            if (value === '') return; 
+            if (editingItem) { 
+                editingItem.textContent = value; 
+                editingItem = null; 
+            } else { 
+                const li = document.createElement("li"); 
+                li.textContent = value; 
+                li.addEventListener('click', () => { 
+                input.value = li.textContent; 
+                editingItem = li; 
+
+
+
+            /*const li = document.createElement('li');
+                li.textContent = value;
+                li.classList.add('list-item');
+                list.appendChild(li);
+            
+            
+            
+                list.addEventListener('click', (e) => {
+                if (e.target.tagName === 'LI') {
+                input.value = e.target.textContent;
+                editingItem = e.target;
+        }*/
+                }); 
+                ul.appendChild(li); 
+            } 
+            input.value = ''; 
+        }); 
+        remove.addEventListener('click', () => { 
+            if (ul.lastElementChild) { 
+                ul.removeChild(ul.lastElementChild); 
+            } 
+        });
+    </script>
+        
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body{
+            background:url(https://th.bing.com/th/id/R.9a481a2790a36da85313ae4973592548?rik=g8La7mDTeXm3Ww&pid=ImgRaw&r=0);
+            background-size: cover;
+            background-repeat: no-repeat;
+            color:#2c432f;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        
+        }
+        h1{
+            color:rgb(100, 21, 21);
+            font-size: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-radius: 5px;
+            background-image: radial-gradient(pink,hotpink);
+           
+        }
+        ul{
+            list-style-type:none;
+            padding:0;
+            margin-bottom:30px;           
+            max-width: 350px;
+        }
+        ul li{
+            background:linear-gradient(to left, pink ,red,hotpink);
+            border-radius: 5px;
+            padding:10px 15px;
+            margin:5px 0;
+            box-shadow:  0 1px 3px rgba(0,0,0,0.1);
+            animation: animate 0.7s ease;
+            box-shadow: inset 0px 0px 10px rgba(0,0,0,0.4),inset 0px -5px 10px rgba(255,255,255,0.4);
+        }
+        @keyframes animate{
+            from{
+                opacity:0; transform: translateY(50px);
+            }
+            to{
+                opacity:1; transform: translateY(0);
+            }
+        }
+        .group{
+            display: flex;
+            gap:5px;
+            flex-wrap:wrap;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        input{
+            padding:10px;
+            width:220px;
+            border:1px solid hotpink;
+            border-radius:5px;
+            outline:none;
+            font-size: 1em;
+            background-color: pink;
+        }
+        input:focus{
+            border-color: #3498db;
+            box-shadow: 0 0 10px gray;
+        }
+        button:hover{
+            color:rgb(153, 193, 245);
+            transform:scale(1.5);
+        }
+        
+        
+    </style>
+</head>
+<body>
+<div >
+    <h1>Shopping List</h1>
+    <ul id="item-list" style="list-style-type: none;">
+        <li class="list-item">Milk</li>
+        <li class="list-item">Eggs</li>
+    </ul>
+    <div class="group">
+      <input type="text" id="item-input" placeholder="Add item..." />
+      <button id="add-btn"><i class="fa fa-cart-plus" aria-hidden="true"></i></button>
+      <button id="remove-btn"><i class="fa fa-trash" aria-hidden="true"></i></button>
+    </div>
+</div>
+      <script>
+            const input = document.getElementById('item-input');
+            const addBtn = document.getElementById('add-btn');
+            const removeBtn = document.getElementById('remove-btn');
+            const list = document.getElementById('item-list');
+
+        let editingItem = null;
+
+        // Add or Update Item
+        addBtn.addEventListener('click', () => {
+        const value = input.value.trim();
+        if (value === '') return;
+
+        if (editingItem) {
+            editingItem.textContent = value;
+            editingItem = null;
+        } else {
+            const li = document.createElement('li');
+            li.textContent = value;
+            li.classList.add('list-item');
+            list.appendChild(li);
+            
+        }
+        input.value = '';
+        
+        });
+
+        // Select item to edit
+        list.addEventListener('click', (e) => {
+            if (e.target.tagName === 'LI') {
+            input.value = e.target.textContent;
+            editingItem = e.target;
+        }
+        });
+
+        // Remove selected item
+        removeBtn.addEventListener('click', () => {
+            if (editingItem) {
+            list.removeChild(editingItem);
+            editingItem = null;
+            input.value = '';
+            }else{
+            list.removeChild(list.lastElementChild);
+            } 
+        });
+    </script>
+    
+</body>
+</html>

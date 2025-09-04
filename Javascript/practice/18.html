@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="file" id="file-upload" accept="image/*">
+    <input type="text" id="input" placeholder="enter url or text">
+    <button id="btn" onclick="categorizeItem()">Add</button>
+
+    <div class="image-box" id="images-category">
+        <h2>Image</h2>
+        <div id="image-list">
+       
+        </div>
+    </div>
+    <div class="url-box" id="urls-category">
+        <h2>Url</h2>
+        <ul id="url-list">
+            
+        </ul>
+    </div>
+    <div class="text-box" id="text-category">
+        <h2>Text</h2>
+        <div id="text-list"></div>
+    </div>
+    <script>
+        
+            const imageInput = document.querySelector('#file-upload');
+            const input = document.querySelector('#input');
+
+            imageInput.addEventListener('change', previewImage);
+            function previewImage(){
+            const file = imageInput.files[0];          
+            if(file){
+                const reader = new FileReader();
+                reader.onload = function(e){
+                input.value = e.target.result;
+                imageInput.value = "";
+            }
+                reader.readAsDataURL(file);//Base64 string 
+                 
+            }}
+
+
+
+
+            function categorizeItem(){
+                const inputValue = input.value.trim();
+                const imagesList = document.querySelector('#image-list');
+                const urlsList = document.querySelector('#url-list');
+                const textList = document.getElementById('text-list');
+
+            if(inputValue !== ""){
+                if(isValidUrl(inputValue)){
+                    if(isImageUrl(inputValue )|| inputValue.startsWith('data:image')){
+                        addImage(inputValue, imagesList);
+                       
+                    }else{
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = inputValue;
+                        a.textContent = inputValue;
+                        a.target = "_blank";
+                        li.appendChild(a);
+                        urlsList.appendChild(li);
+
+                    }
+
+                }else{
+                    const p = document.createElement('p');
+                    p.textContent = inputValue;
+                    textList.appendChild(p);
+                }
+                input.value='';
+            }    
+            }
+            function isValidUrl(str){
+                try{ 
+                    new URL(str);
+                    return true;
+                } catch(_){
+                    return false;
+                }
+            }
+            function isImageUrl(url){
+            //Regular expression / /
+            return (/\.(jpeg|jpg|png|gif|webp|svg|bmp)$/i.test(url))
+            }
+
+           function addImage(src, container) { 
+                const img = document.createElement('img')
+                img.src = src;
+                img.style.height = "150px";
+                imagesList.appendChild(img);
+           }
+    </script>
+</body>
+</html>

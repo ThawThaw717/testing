@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+</head>
+<body>
+  <input type="file" id="file-upload" accept="image/*" />
+  <input type="text" id="input" placeholder="enter url or text" />
+  <button id="btn" onclick="categorizeItem()">Add</button>
+
+  <div class="image-box" id="images-category">
+    <h2>Image</h2>
+    <div id="image-list"></div>
+  </div>
+  <div class="url-box" id="urls-category">
+    <h2>Url</h2>
+    <ul id="url-list"></ul>
+  </div>
+  <div class="text-box" id="text-category">
+    <h2>Text</h2>
+    <div id="text-list"></div>
+  </div>
+
+  <script>
+    const imageInput = document.querySelector('#file-upload');
+    const input = document.querySelector('#input');
+
+    imageInput.addEventListener('change', previewImage);
+
+    function previewImage() {
+      const file = imageInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function categorizeItem() {
+      const inputValue = input.value.trim();
+      const imagesList = document.querySelector('#image-list');
+      const urlsList = document.querySelector('#url-list');
+      const textList = document.getElementById('text-list');
+
+      if (inputValue !== "") {
+        if (isImageUrl(inputValue) || inputValue.startsWith('data:image')) {
+          // image URL သိုမဟုတ် base64 ဆိုရင် image category ထဲသွားမယ်
+          addImage(inputValue, imagesList);
+        } else if (isValidUrl(inputValue)) {
+          // image URL မဟုတ်တဲ့ URL ဆိုရင် url category ထဲသွားမယ်
+          addUrl(inputValue, urlsList);
+        } else {
+          // URL မဟုတ်ရင် Text category
+          addText(inputValue, textList);
+        }
+      }
+
+      input.value = '';
+      imageInput.value = '';
+    }
+
+    function isValidUrl(str) {
+      try {
+        new URL(str);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function isImageUrl(url) {
+      return /\.(jpeg|jpg|png|gif|webp|svg|bmp)$/i.test(url);
+    }
+
+    function addImage(src, container) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.style.height = "150px";
+      container.appendChild(img);
+    }
+
+    function addUrl(url, container) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = url;
+      a.textContent = url;
+      a.target = "_blank";
+      li.appendChild(a);
+      container.appendChild(li);
+    }
+
+    function addText(text, container) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      container.appendChild(p);
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        //0 1 1 2 3 5 8 13
+        let a=0;
+        let b=1;
+        document.write(a)
+        document.write(b)
+        for(let x=0 ; x<10; x++){
+            let c=a+b;
+            document.write(c);
+            a=b;
+            b=c;
+        }
+
+        
+
+        let Num = [23, 55, 36, 25, 54, 143];
+        const n = Num.length;
+
+        for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+        if (Num[j] > Num[j + 1]) {
+        // ဖလှယ်တာ
+        let temp = Num[j];
+        Num[j] = Num[j + 1];
+        Num[j + 1] = temp;
+        }
+    }
+    }
+    Num = [23, 55, 36, 25, 54, 143];
+    let max= Num[0]
+    for (let number of Num){
+        if(number>max){
+            max=number;
+        }
+    }
+    document.write(max);
+
+    Num = [ 25, 54, 23, 55, 36,  143];
+    let min=Num[0];
+    for (let number of Num){
+        if(number<min){
+            min=number;
+        }
+    }
+    document.write(min);
+
+    // ထုတ်ပြမယ်
+      
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .div1{
+            position:relative ;
+            width:250px;
+            height:320px;
+            background-color: green;
+        }
+        .div2{
+            position:absolute;
+            width:100%;
+            height:100%;
+            transform-style:preserve-3d;
+            transition: all 0.5s ease;
+            background-color: yellow;
+        }
+        .div2:hover{
+            transform: rotateY(180deg);
+        }
+        .div3{
+            position:absolute;
+            width: 100%;
+            height:100%;
+            backface-visibility: hidden;
+            background-color: #ffc720;
+            color:#333;
+        }
+        .div4{
+            position:absolute;
+            width: 100%;
+            height:100%;
+            backface-visibility: hidden;
+            background-color: #fefefe;
+            color:#333;
+            transform:rotateY(180deg);
+
+        }
+    </style>
+</head>
+<body>
+    <div class="div1">
+    <div class="div2">
+        <div class="div3">front of card</div>
+        <div class="div4">back of card</div>
+    </div>
+    </div>
+</body>
+</html>

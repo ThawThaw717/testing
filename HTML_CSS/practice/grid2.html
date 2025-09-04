@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+           
+            margin:0 auto;
+        }
+        .grid-12{
+            display: grid;
+            grid-template-columns: repeat(12 , 1fr);
+            gap:10px;
+            margin-bottom: 10px;
+            color:white
+        }
+        .box{
+            background-color: black;
+        }
+        .col3{
+            grid-column: auto / span 3;
+        }
+        .min-h-30px{
+            min-height: 30px;
+        }
+        .min-h-130px{
+            min-height: 130px;
+        }
+        .col6{
+            grid-column: auto / span 6;
+        }
+        .min-h-150px{
+            min-height: 150px;
+            width: 200px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar: Start -->
+        <div class="grid-12">
+            <div class="box col3 min-h-30px"><h2>Coffee</h2></div>
+            <div class="box col3 min-h-30px"><a href="#" class="link font-bold color-black font-body">Home</a></div>
+            <div class="box col3 min-h-30px"><a href="#" class="link font-bold color-black font-body">Foods</a></div>
+            <div class="box col3 min-h-30px"><a href="#" class="link font-bold color-black font-body">Contact</a></div>
+        </div>
+        <!-- Navigation Bar: Finish -->
+        <br><br>
+        <div class="grid-12">
+            <div class="box col6 min-h-150px cake-card-img"><img src="https://cakenbakeus.com/wp-content/uploads/2018/06/cakes.jpg" height="300px">
+            </div>
+            <div class="box col6 min-h-150px cake-card-img"><img src="https://th.bing.com/th/id/OIP.pVJLqFUiAvDj69vrE49ncgHaHa?pid=ImgDet&w=191&h=191&c=7" height="300px"></div>
+        </div>
+        <div class="grid-12">
+            <div class="box col6 min-h-150px"></div>
+            <div class="box col6 min-h-150px"></div>
+        </div><br><br>
+         <div class="grid-12">
+            <div class="box col3 min-h-130px"></div>
+            <div class="box col3 min-h-130px"></div>
+            <div class="box col3 min-h-130px"></div>
+            <div class="box col3 min-h-130px"></div>
+        </div>
+         <div class="grid-12">
+            <div class="box col3 min-h-130px"></div>
+            <div class="box col3 min-h-130px"></div>
+            <div class="box col3 min-h-130px"></div>
+            <div class="box col3 min-h-130px"></div>
+        </div>
+    </div>
+</body>
+</html>

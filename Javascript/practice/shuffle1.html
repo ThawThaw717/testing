@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #cards-container{
+            display: flex;
+        }
+        
+        img{
+            width: 100px;
+            height: 100px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Image Shuffle Visualization</h1>
+    <div id="cards-container"></div>
+    <button onclick="applyShuffle()">Shuffle Card</button>
+
+
+<script>
+    const cardsContainer = document.getElementById('cards-container');
+
+    const images = [
+        "images/nature.webp",
+        "images/nature1.jpg",
+        "images/flower.jpg",
+        "images/sky.webp",
+        "images/waterfall.webp",
+        "images/butterfly.webp"
+    ]
+
+    for(let i=0; i<images.length; i++){
+        const div=document.createElement('div');
+        const img=document.createElement('img');
+        div.classList.add('card');
+        img.src = images[i]
+        div.appendChild(img);
+        cardsContainer.appendChild(div);
+    }
+    
+    function shuffle(arr){
+        for(let i=arr.length-1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i],arr[j]] =  [arr[j],arr[i]];
+        }
+        return arr;
+    }
+
+    function applyShuffle(){
+        const shuffleImages =[...images];
+        const cards = document.querySelectorAll('.card')
+        shuffle(shuffleImages);
+        card.forEach((card,i)=>{ //for loop // card ကdiv တစ်ခုချင်းစီကို ကိုယ်စားပြု i က div ရဲ့ index number
+            const img = card.querySelector('img');
+            img.src = shuffleImages[i]
+        })
+
+        /*for(let i=0; i<shuffleImages.length; i++){
+            //card ပြန်ခေါ်ရင် အဆင်မပြေ ဒါကြောင့် ဒီ for loop ကိုမသုံး
+        }*/
+    }
+
+</script>
+</body>
+</html>

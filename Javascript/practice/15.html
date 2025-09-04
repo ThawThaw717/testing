@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Image Preview</title>
+</head>
+<body>
+    <h3>Choose Images:</h3>
+    <input type="file" id="fileInput" accept="image/*" multiple>
+    <br><br>
+    <div id="imageList"></div>
+    
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const imageList = document.getElementById('imageList');
+
+        fileInput.addEventListener('change', () => {
+            imageList.innerHTML = ""; // Clear previous images
+            const files = Array.from(fileInput.files); // Convert FileList to array
+
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.width = 200;
+                        img.style.margin = "10px";
+                        imageList.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

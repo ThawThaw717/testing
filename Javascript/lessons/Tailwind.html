@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tailwind Lessons</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+	<script>
+	tailwind.config = {
+	  darkMode: 'class'
+	}
+  </script>
+</head>
+
+	<body class="transition duration-500 font-sans leading-relaxed text-gray-600 p-2 bg- dark:bg-gray-950 dark:text-white">
+
+	<div class="flex justify-start ">
+        <button onclick="toggleTheme()" class="mt-2 h-6 w-12 flex items-center justify-center bg-gray-800 text-white dark:bg-gray-100 dark:text-black rounded-full">
+            🌘
+        </button>
+        <button class="ml-5 mt-2 px-2 h-6 leading-none text-blue-200 text-[10px] bg-gray-800 dark:bg-white dark:text-yellow-400 font-black rounded-full border-none outline-none appearance-none flex items-center rounded-full"> 
+            <a href="gallery.html" >
+                Gallery
+            </a>
+        </button>
+
+    </div>
+	
+	<h1 class="text-2xl font-bold my-4 text-green-700 dark:text-yellow-500">🔰 Tailwind CSS: Padding and Background Colors</h1>
+    <div class="my-8 border-t-2 border-b-2 border-gray-500 dark:border-yellow-800"></div>
+
+   <!-- ✅ Padding Section -->
+  
+    <section class="mb-6">
+        <h2 class="text-xl font-black mb-2 text-green-600 dark:text-yellow-500">What does <code>p-8</code> mean?</h2>
+        <ul class="list-disc list-inside">
+        <li><code>p</code> = padding on <strong>all sides</strong></li>
+        <li><code>8</code> = spacing unit from Tailwind’s scale</li>
+        </ul>
+        <p class="mt-2 text-blue-500">🔢 <code>p-8</code> = <code>padding: 2rem;</code> → Since <code>1rem = 16px</code>, that’s <strong>32px</strong> padding on all sides.</p>
+    </section>
+  
+	<!-- ✅ Padding Variants -->
+  
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold text-green-900 dark:text-yellow-500 mb-2">🔄 Variations of <code>p</code></h2>
+        <table class="w-full text-left border border-gray-300">
+        <thead class="bg-gray-800 text-green-100 dark:text-yellow-100">
+            <tr>
+            <th class="p-2 border">Class</th>
+            <th class="p-2 border">Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="p-2 border">p-8</td><td class="p-2 border">padding on all sides</td></tr>
+            <tr><td class="p-2 border">pt-8</td><td class="p-2 border">padding-top</td></tr>
+            <tr><td class="p-2 border">pb-8</td><td class="p-2 border">padding-bottom</td></tr>
+            <tr><td class="p-2 border">pl-8</td><td class="p-2 border">padding-left</td></tr>
+            <tr><td class="p-2 border">pr-8</td><td class="p-2 border">padding-right</td></tr>
+            <tr><td class="p-2 border">px-8</td><td class="p-2 border">padding left + right</td></tr>
+            <tr><td class="p-2 border">py-8</td><td class="p-2 border">padding top + bottom</td></tr>
+        </tbody>
+        </table>
+    </section>
+  
+	<!-- ✅ Example Box -->
+  
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold dark:text-yellow-500 text-green-600 mb-2">✅ Example Box</h2>
+        <div class="p-8 bg-yellow-600 rounded shadow-md text-blue-100">
+        This box has <strong>32px padding</strong> on all sides using <code>p-8</code>.
+        </div>
+    </section>
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+  <!-- ✅ Text Size Section -->
+  
+    <section class="mb-6">
+    <h2 class="text-xl font-semibold text-green-600 dark:text-yellow-500 mb-2">What does <code>text-3xl</code> mean?</h2>
+    <ul class="list-disc list-inside">
+        <li><code>text</code> = text size</li>
+        <li><code>3xl</code> = size level (larger than base text)</li>
+    </ul>
+    <p class="mt-2 text-blue-500">🔤 <code>text-3xl</code> sets the font size to <code>1.875rem</code> (about <strong>30px</strong>).</p>
+
+    <p class="text-3xl text-red-400 mt-4 mb-6 dark:text-yellow-200">
+        This is <code>text-3xl</code> size text — big and bold!
+    </p>
+
+    <h3 class="text-lg font-semibold text-green-600 mb-2">📏 Tailwind Text Size Scale:</h3>
+    <table class="w-full text-left border border-gray-300">
+        <thead class="bg-gray-800 text-green-200 dark:text-yellow-100">
+        <tr>
+            <th class="p-2 border">Class</th>
+            <th class="p-2 border">Font Size (rem)</th>
+            <th class="p-2 border">Font Size (px)</th>
+            <th class="p-2 border">Description</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td class="p-2 border">text-xs</td><td class="p-2 border">0.75rem</td><td class="p-2 border">12px</td><td class="p-2 border">Extra small</td></tr>
+        <tr><td class="p-2 border">text-sm</td><td class="p-2 border">0.875rem</td><td class="p-2 border">14px</td><td class="p-2 border">Small</td></tr>
+        <tr><td class="p-2 border">text-base</td><td class="p-2 border">1rem</td><td class="p-2 border">16px</td><td class="p-2 border">Base (normal) size</td></tr>
+        <tr><td class="p-2 border">text-lg</td><td class="p-2 border">1.125rem</td><td class="p-2 border">18px</td><td class="p-2 border">Large</td></tr>
+        <tr><td class="p-2 border">text-xl</td><td class="p-2 border">1.25rem</td><td class="p-2 border">20px</td><td class="p-2 border">Extra large</td></tr>
+        <tr><td class="p-2 border">text-2xl</td><td class="p-2 border">1.5rem</td><td class="p-2 border">24px</td><td class="p-2 border">2× Extra large</td></tr>
+        <tr class="bg-yellow-600 font-semibold"><td class="p-2 border">text-3xl</td><td class="p-2 border">1.875rem</td><td class="p-2 border">30px</td><td class="p-2 border">3× Extra large</td></tr>
+        <tr><td class="p-2 border">text-4xl</td><td class="p-2 border">2.25rem</td><td class="p-2 border">36px</td><td class="p-2 border">4× Extra large</td></tr>
+        <tr><td class="p-2 border">text-5xl</td><td class="p-2 border">3rem</td><td class="p-2 border">48px</td><td class="p-2 border">5× Extra large</td></tr>
+        <tr><td class="p-2 border">text-6xl</td><td class="p-2 border">3.75rem</td><td class="p-2 border">60px</td><td class="p-2 border">6× Extra large</td></tr>
+        <tr><td class="p-2 border">text-7xl</td><td class="p-2 border">4.5rem</td><td class="p-2 border">72px</td><td class="p-2 border">7× Extra large</td></tr>
+        <tr><td class="p-2 border">text-8xl</td><td class="p-2 border">6rem</td><td class="p-2 border">96px</td><td class="p-2 border">8× Extra large</td></tr>
+        <tr><td class="p-2 border">text-9xl</td><td class="p-2 border">8rem</td><td class="p-2 border">128px</td><td class="p-2 border">9× Extra large</td></tr>
+        </tbody>
+    </table>
+    </section>
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+  <!-- ✅ Background Color Section -->
+  
+  <section class="mb-6">
+	<h2 class="text-xl font-semibold text-green-600 dark:text-yellow-500 mb-2">🎨 What does <code>bg-gray-100</code> mean?</h2>
+	<ul class="list-disc list-inside">
+	  <li><code>bg</code> = background</li>
+	  <li><code>gray</code> = color name</li>
+	  <li><code>100</code> = shade level (100 = very light)</li>
+	</ul>
+	<p class="mt-2">Tailwind uses a color scale ranging from <code>50</code> (lightest) to <code>950</code> (darkest). That’s <strong>19 levels</strong> per color.</p>
+
+	<div class="grid grid-cols-3 gap-4 mt-4">
+	  <div class="bg-gray-100 text-red-800 dark:text-black p-4 rounded shadow text-center">bg-gray-100</div>
+	  <div class="bg-gray-400 text-red-800 p-4 rounded shadow text-center">bg-gray-400</div>
+	  <div class="bg-gray-800 p-4 rounded shadow text-white text-center">bg-gray-800</div>
+	</div>
+  </section>
+  
+  <!-- ✅ Example Gray Shades Visually -->
+  
+  <section class="mb-6">
+	<h2 class="text-xl font-semibold text-green-600 dark:text-yellow-500 mb-2">Example gray shades visually:</h2>
+	<table class="w-full text-left border border-gray-300">
+	  <thead class=" bg-gray-200 text-green-200 bg-gray-800 dark:text-yellow-100">
+		<tr>
+		  <th class="p-2 border">Shade</th>
+		  <th class="p-2 border">Example Color</th>
+		  <th class="p-2 border">Description</th>
+		</tr>
+	  </thead>
+	  <tbody>
+		<tr>
+		  <td class="p-2 border ">gray-50</td>
+		  <td class="p-2 border bg-gray-50"></td>
+		  <td class="p-2 border">Very Light</td>
+		</tr>
+		<tr>
+		  <td class="p-2 border">gray-100</td>
+		  <td class="p-2 border bg-gray-100"></td>
+		  <td class="p-2 border">Light</td>
+		</tr>
+		<tr>
+		  <td class="p-2 border">gray-400</td>
+		  <td class="p-2 border bg-gray-400"></td>
+		  <td class="p-2 border text-white">Medium</td>
+		</tr>
+		<tr>
+		  <td class="p-2 border">gray-800</td>
+		  <td class="p-2 border bg-gray-800"></td>
+		  <td class="p-2 border text-white">Dark</td>
+		</tr>
+		<tr>
+		  <td class="p-2 border">gray-950</td>
+		  <td class="p-2 border bg-gray-950"></td>
+		  <td class="p-2 border text-white">Very Dark</td>
+		</tr>
+	  </tbody>
+	</table>
+  </section>
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+  
+  <!-- Border Top Example Section -->
+    <section class="mb-6">
+    <h2 class="text-xl text-green-600 font-semibold text-green-600 dark:text-yellow-500 mb-2">🧱 What does <code>border-t-2</code> mean?</h2>
+    <ul class="list-disc list-inside">
+        <li><code>border</code> = apply a border</li>
+        <li><code>t</code> = top side</li>
+        <li><code>2</code> = border thickness (2px)</li>
+    </ul>
+
+    <p class="mt-2 text-blue-600">So <code>border-t-2</code> means: <strong>add a 2px border only to the top of the element</strong>.</p>
+
+    <div class="mt-4 p-4 bg-white dark:bg-yellow-700 text-red-500 border-t-2 border-gray-500 shadow">
+        This box has a <strong>2px top border</strong> using <code>border-t-2</code>.
+    </div>
+
+    <h3 class="text-lg font-semibold text-green-600 mt-6 mb-2">📏 Tailwind Border Thickness Classes</h3>
+    <table class="w-full text-left border border-gray-300">
+        <thead class="bg-gray-200 text-green-200 bg-gray-800 dark:text-yellow-100">
+        <tr>
+            <th class="p-2 border">Class</th>
+            <th class="p-2 border">Thickness</th>
+            <th class="p-2 border">Description</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td class="p-2 border">border</td><td class="p-2 border">1px</td><td class="p-2 border">Default (1px on all sides)</td></tr>
+        <tr class="bg-yellow-700 font-semibold"><td class="p-2 border">border-t-2</td><td class="p-2 border">2px</td><td class="p-2 border">Top border only</td></tr>
+        <tr><td class="p-2 border">border-b-4</td><td class="p-2 border">4px</td><td class="p-2 border">Bottom border only</td></tr>
+        <tr><td class="p-2 border">border-l-8</td><td class="p-2 border">8px</td><td class="p-2 border">Left border only</td></tr>
+        </tbody>
+    </table>
+    </section>
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+   <!-- ✅ rounded (Rounded Corners)-->
+   
+   <section class="mb-6">
+        <h2 class="text-xl font-semibold text-green-600 dark:text-yellow-500 mb-2">🔵 What does <code>rounded</code> mean?</h2>
+        <ul class="list-disc list-inside">
+            <li><code>rounded</code> adds rounded corners to an element.</li>
+            <li>It’s like <code>border-radius</code> in CSS.</li>
+        </ul>
+        <div class="mt-4 grid grid-cols-3 gap-4">
+            <div class="p-4 bg-yellow-100 rounded text-center shadow dark:text-gray-600">rounded</div>
+            <div class="p-4 bg-yellow-200 rounded-md text-center shadow">rounded-md</div>
+            <div class="p-4 bg-yellow-300 rounded-full text-center shadow">rounded-full</div>
+        </div>
+
+        <h3 class="text-lg text-green-600 font-semibold mt-6 mb-2">📏 Common Rounded Classes</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 text-green-200 bg-gray-800 dark:bg-yellow-100">
+            <tr>
+                <th class="p-2 border dark:text-yellow-100">Class</th>
+                <th class="p-2 border dark:text-yellow-100">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">rounded</td><td class="p-2 border">Small border radius</td></tr>
+            <tr><td class="p-2 border">rounded-md</td><td class="p-2 border">Medium border radius</td></tr>
+            <tr><td class="p-2 border">rounded-lg</td><td class="p-2 border">Large border radius</td></tr>
+            <tr><td class="p-2 border">rounded-full</td><td class="p-2 border">Circle/fully rounded (useful for avatars)</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- 🧵 End of Border & Rounded Corners Section -->
+
+
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+  <!-- ✅ font (Font Weights) -->
+
+   <section class="mb-6">
+        <h2 class="text-xl font-semibold text-green-600 dark:text-yellow-500 mb-2">🔤 What does <code>font</code> mean?</h2>
+        <ul class="list-disc list-inside">
+            <li>Tailwind uses <code>font-*</code> classes to change font <strong>weight</strong>.</li>
+        </ul>
+        <p class="mt-2 text-blue-600">Here are some examples:</p>
+
+        <div class="mt-4 space-y-2">
+            <p class="font-thin">font-thin (100)</p>
+            <p class="font-normal">font-normal (400)</p>
+            <p class="font-semibold">font-semibold (600)</p>
+            <p class="font-bold">font-bold (700)</p>
+            <p class="font-black">font-black (900)</p>
+        </div>
+
+        <h3 class="text-lg font-semibold text-green-600 mt-6 dark:text-yellow-500 mb-2">📏 Font Weight Classes</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 dark:bg-gray-800 dark:text-yellow-100">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Weight</th>
+                <th class="p-2 border">Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">font-thin</td><td class="p-2 border">100</td><td class="p-2 border">Very light</td></tr>
+            <tr><td class="p-2 border">font-normal</td><td class="p-2 border">400</td><td class="p-2 border">Regular</td></tr>
+            <tr><td class="p-2 border">font-semibold</td><td class="p-2 border">600</td><td class="p-2 border">Semi-bold</td></tr>
+            <tr><td class="p-2 border">font-bold</td><td class="p-2 border">700</td><td class="p-2 border">Bold</td></tr>
+            <tr><td class="p-2 border">font-black</td><td class="p-2 border">900</td><td class="p-2 border">Extra bold</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+  <!-- ✅ x and y Axis (Horizontal & Vertical Spacing) -->
+
+   <section class="mb-6">
+        <h2 class="text-xl text-green-600 font-semibold dark:text-yellow-500 mb-2">🧭 What do <code>x</code> and <code>y</code> mean in Tailwind?</h2>
+        <ul class="list-disc list-inside">
+            <li><code>x</code> = horizontal (left and right)</li>
+            <li><code>y</code> = vertical (top and bottom)</li>
+            <li>You’ll often see it used with margin <code class="text-red-400">m</code> and padding <code class="text-red-400">p</code> like: <code>mx-4</code>, <code>py-6</code></li>
+        </ul>
+
+        <div class="mt-4 space-y-4">
+            <div class="bg-blue-200 px-8 py-2">px-8 py-2 (Horizontal: 32px, Vertical: 8px)</div>
+            <div class="bg-blue-300 mx-8 my-4">mx-8 my-4 (Margin Left/Right: 32px, Top/Bottom: 16px)</div>
+        </div>
+
+        <h3 class="text-lg text-green-600 font-semibold mt-6 mb-2">📏 Axis Shorthand Classes</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 text-green-200 bg-gray-800 dark:text-yellow-100">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">px-8</td><td class="p-2 border">Padding left & right (32px)</td></tr>
+            <tr><td class="p-2 border">py-4</td><td class="p-2 border">Padding top & bottom (16px)</td></tr>
+            <tr><td class="p-2 border">mx-6</td><td class="p-2 border">Margin left & right (24px)</td></tr>
+            <tr><td class="p-2 border">my-2</td><td class="p-2 border">Margin top & bottom (8px)</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+   <!-- ✅ Position section -->
+   <section class="mb-6">
+        <h2 class="text-xl text-green-600 font-semibold dark:text-yellow-500 mb-2">📌 What does <code>position</code> do in Tailwind CSS?</h2>
+        <p>Tailwind provides utility classes to control how elements are positioned on the screen.</p>
+
+        <h3 class="text-lg text-green-600 dark:bg-yellow-400 mt-4 mb-2">🧱 Position Classes</h3>
+        <ul class="list-disc list-inside mb-4">
+            <li><code>static</code> – default (no special positioning)</li>
+            <li><code>relative</code> – positioned relative to its normal place</li>
+            <li><code>absolute</code> – positioned relative to the nearest positioned ancestor</li>
+            <li><code>fixed</code> – positioned relative to the browser window</li>
+            <li><code>sticky</code> – scrolls normally until it reaches a threshold, then sticks</li>
+        </ul>
+
+        <div class="relative h-48 bg-blue-100 border border-blue-300 dark:text-gray-600 p-4">
+            <p>This box is <code class="text-red-400">relative</code> (positioned normally).</p>
+
+            <div class="absolute top-2 right-2 bg-yellow-300 p-2 shadow dark:bg-gray-800">
+            absolute (top-right)
+            </div>
+
+            <div class="fixed bottom-2 right-2 bg-blue-300 p-2 shadow">
+            fixed (always at bottom-right)
+            </div>
+        </div>
+
+        <div class="h-40 overflow-y-auto mt-6 bg-gray-100 dark:bg-gray-800 border border-gray-300 p-4">
+            <div class="h-96 bg-gradient-to-b from-gray-300 to-gray-500 relative">
+            <div class="sticky top-2 bg-green-400 p-2 shadow">
+                sticky header (sticks to top)
+            </div>
+            <p class="mt-20 text-white">Scroll me to see sticky effect</p>
+            </div>
+        </div>
+
+        <h3 class="text-lg font-semibold text-blue-600 mt-6 mb-2">📋 Summary Table</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 text-green-200 bg-gray-800 dark:text-yellow-100">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Meaning</th>
+                <th class="p-2 border">Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">static</td><td class="p-2 border">Default</td><td class="p-2 border">Element stays in normal flow (no positioning)</td></tr>
+            <tr><td class="p-2 border">relative</td><td class="p-2 border">Relative</td><td class="p-2 border">Offset from normal position using top/right/bottom/left</td></tr>
+            <tr><td class="p-2 border">absolute</td><td class="p-2 border">Absolute</td><td class="p-2 border">Placed inside the nearest ancestor with relative/absolute/fixed</td></tr>
+            <tr><td class="p-2 border">fixed</td><td class="p-2 border">Fixed</td><td class="p-2 border">Stays in place even during scroll (relative to viewport)</td></tr>
+            <tr><td class="p-2 border">sticky</td><td class="p-2 border">Sticky</td><td class="p-2 border">Scrolls until it reaches a scroll position, then sticks</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- 📍 End of Positioning Section -->
+
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+     <!-- ✅ End with Tailwind flex Lesson Section (with examples & table) -->
+    <section class="mb-6">
+        <h2 class="text-xl text-green-600 font-semibold dark:text-yellow-500 mb-2">🧱 What are <code>block</code>, <code>inline</code>, and <code>inline-block</code> in Tailwind?</h2>
+        <p>These utility classes control how elements flow and wrap in the layout. Each has different behavior.</p>
+
+        <h3 class="text-lg font-semibold mt-4 mb-2">📦 Visual Examples</h3>
+        
+        <!-- Block example -->
+        <div class="mb-4">
+            <p class="font-medium mb-1">🔹 <code class="text-red-400">block</code> (takes full width)</p>
+            <span class="block bg-blue-300 p-2 rounded">Block element</span>
+            <span class="block bg-blue-400 p-2 rounded mt-1">Another block element</span>
+        </div>
+
+        <!-- Inline example -->
+        <div class="mb-4">
+            <p class="font-medium text-green-600 dark:text-yellow-500 mb-1">🔸 <code class="text-red-400">inline</code> (sits next to each other)</p>
+            <span class="inline bg-green-300 p-2 rounded">Inline 1</span>
+            <span class="inline bg-green-400 p-2 rounded">Inline 2</span>
+        </div>
+
+        <!-- Inline-block example -->
+        <div class="mb-4">
+            <p class="font-medium mb-1">🔸 <code class="text-red-400">inline-block</code> (sits inline but allows box sizing)</p>
+            <span class="inline-block bg-yellow-300 p-2 rounded">Inline-Block 1</span>
+            <span class="inline-block bg-yellow-400 p-2 rounded">Inline-Block 2</span>
+        </div>
+
+        <h3 class="text-lg font-semibold text-green-600 dark:text-yellow-500 mt-6 mb-2">📋 Summary Table</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 dark:bg-gray-800 dark:text-yellow-100">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">CSS</th>
+                <th class="p-2 border">Behavior</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="p-2 border">block</td>
+                <td class="p-2 border">display: block;</td>
+                <td class="p-2 border">Takes full width, stacks vertically</td>
+            </tr>
+            <tr>
+                <td class="p-2 border">inline</td>
+                <td class="p-2 border">display: inline;</td>
+                <td class="p-2 border">Flows inline, ignores width/height</td>
+            </tr>
+            <tr>
+                <td class="p-2 border">inline-block</td>
+                <td class="p-2 border">display: inline-block;</td>
+                <td class="p-2 border">Flows inline, but respects width/height</td>
+            </tr>
+            </tbody>
+        </table>
+   </section>
+   <!-- ✅ End with Tailwind flex Lesson Section (with examples & table) -->
+
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+   <!--   ✅ Tailwind block, inline, and inline-block Lesson Section -->
+   <section class="mb-6">
+        <h2 class="text-xl text-green-600 font-semibold dark:text-yellow-500 mb-2">🧱 What does <code>flex</code> mean in Tailwind CSS?</h2>
+        <p>Tailwind uses the <code>flex</code> utility to apply <strong>flexbox layout</strong> to elements. Flexbox helps align, distribute, and arrange elements responsively.</p>
+
+        <h3 class="text-lg text-green-600 dark:text-yellow-800 font-semibold mt-4 mb-2">📦 Basic Usage</h3>
+        <ul class="list-disc list-inside mb-4">
+            <li><code>flex</code> — sets the element to display: flex</li>
+            <li><code>flex-row</code> — default direction (horizontal)</li>
+            <li><code>flex-col</code> — vertical stacking</li>
+        </ul>
+
+        <!-- Flex Row Example -->
+        <div class="flex gap-4 mb-4 bg-blue-100 p-4 rounded">
+            <div class="bg-blue-300 p-2 w-16 text-center rounded">1</div>
+            <div class="bg-blue-400 p-2 w-16 text-center rounded">2</div>
+            <div class="bg-blue-500 p-2 w-16 text-center rounded">3</div>
+        </div>
+        <p class="mb-6 text-blue-600 dark:text-yellow-500">🔹 <code>flex</code> creates a row by default.</p>
+
+        <!-- Flex Column Example -->
+        <div class="flex flex-col gap-2 bg-green-100 p-4 rounded w-32">
+            <div class="bg-green-300 p-2 text-center rounded">A</div>
+            <div class="bg-green-400 p-2 text-center rounded">B</div>
+            <div class="bg-green-500 p-2 text-center rounded">C</div>
+        </div>
+        <p class="mt-2 text-blue-600">🔸 <code>flex-col</code> stacks items vertically.</p>
+
+        <h3 class="text-lg font-semibold text-blue-600 dark:text-yellow-500 mt-6 mb-2">📋 Display Classes</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 text-green-200 bg-gray-800 dark:text-yellow-100">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Effect</th>
+                <th class="p-2 border">CSS Equivalent</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">block</td><td class="p-2 border">Block-level box</td><td class="p-2 border">display: block;</td></tr>
+            <tr><td class="p-2 border">inline-block</td><td class="p-2 border">Inline + block</td><td class="p-2 border">display: inline-block;</td></tr>
+            <tr><td class="p-2 border font-semibold bg-yellow-600 dark:bg-yellow-800">flex</td><td class="p-2 border font-semibold bg-yellow-600 dark:bg-yellow-800">Flexbox container</td><td class="p-2 border font-semibold bg-yellow-600 dark:bg-yellow-800">display: flex;</td></tr>
+            <tr><td class="p-2 border">inline-flex</td><td class="p-2 border">Inline flex container</td><td class="p-2 border">display: inline-flex;</td></tr>
+            <tr><td class="p-2 border">grid</td><td class="p-2 border">Grid layout</td><td class="p-2 border">display: grid;</td></tr>
+            <tr><td class="p-2 border">hidden</td><td class="p-2 border">Hide element</td><td class="p-2 border">display: none;</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="text-lg text-green-600 font-semibold mt-6 dark:text-yellow-500 mb-2">📍 Direction Classes</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 dark:bg-gray-800 dark:text-yellow-100">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Direction</th>
+                <th class="p-2 border">CSS</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">flex-row</td><td class="p-2 border">Horizontal</td><td class="p-2 border">flex-direction: row;</td></tr>
+            <tr><td class="p-2 border">flex-col</td><td class="p-2 border">Vertical</td><td class="p-2 border">flex-direction: column;</td></tr>
+            <tr><td class="p-2 border">flex-row-reverse</td><td class="p-2 border">Row reversed</td><td class="p-2 border">flex-direction: row-reverse;</td></tr>
+            <tr><td class="p-2 border">flex-col-reverse</td><td class="p-2 border">Column reversed</td><td class="p-2 border">flex-direction: column-reverse;</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <!--✅ End with ✅ Tailwind block, inline, and inline-block Lesson Section-->
+
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+   
+    <!--✅ Tailwind flex Lesson Section (with examples & table)-->
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold text-green-600 dark:text-yellow-500 mb-2">🔲 What is <code>grid</code> in Tailwind CSS?</h2>
+        <p class="mb-4">
+            Tailwind’s <code>grid</code> utility enables you to create powerful and responsive layouts using CSS Grid.
+            It's great for laying out boxes, cards, galleries, and more.
+        </p>
+
+        <h3 class="text-lg text-green-600 dark:text-yellow-500 font-semibold mb-2">📦 Basic Grid Example</h3>
+        <div class="grid grid-cols-3 gap-4 bg-blue-100 p-4 rounded mb-4">
+            <div class="bg-blue-300 text-center p-2 rounded">1</div>
+            <div class="bg-blue-400 text-center p-2 rounded">2</div>
+            <div class="bg-blue-500 text-center p-2 rounded">3</div>
+        </div>
+        <p class="mb-4">
+            Above uses <code>grid grid-cols-3</code> → creates 3 equal-width columns.
+        </p>
+
+        <h3 class="text-lg font-semibold text-green-600 dark:text-yellow-500 mb-2">📐 Common Grid Classes</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200 dark:bg-gray-800 dark:text-yellow-100">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Effect</th>
+                <th class="p-2 border">CSS Equivalent</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">grid</td><td class="p-2 border">Enables grid display</td><td class="p-2 border">display: grid;</td></tr>
+            <tr><td class="p-2 border">grid-cols-2</td><td class="p-2 border">2 equal columns</td><td class="p-2 border">grid-template-columns: repeat(2, 1fr);</td></tr>
+            <tr><td class="p-2 border">grid-cols-4</td><td class="p-2 border">4 equal columns</td><td class="p-2 border">grid-template-columns: repeat(4, 1fr);</td></tr>
+            <tr><td class="p-2 border">gap-4</td><td class="p-2 border">Adds spacing between items</td><td class="p-2 border">gap: 1rem;</td></tr>
+            <tr><td class="p-2 border">col-span-2</td><td class="p-2 border">Item spans 2 columns</td><td class="p-2 border">grid-column: span 2 / span 2;</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="text-lg text-green-600 dark:text-yellow-500 font-semibold mt-6 mb-2">🔢 Grid with Different Column Counts</h3>
+        <div class="grid grid-cols-2 gap-4 bg-green-100 p-4 rounded mb-4">
+            <div class="bg-green-300 text-center p-2 rounded">A</div>
+            <div class="bg-green-400 text-center p-2 rounded">B</div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 bg-purple-100 p-4 rounded mb-4">
+            <div class="bg-purple-300 text-center p-2 rounded">1</div>
+            <div class="bg-purple-400 text-center p-2 rounded">2</div>
+            <div class="bg-purple-500 text-center p-2 rounded">3</div>
+            <div class="bg-purple-600 text-center p-2 rounded">4</div>
+        </div>
+
+        <h3 class="text-lg text-green-600 dark:text-yellow-500 font-semibold mb-2">📍 Spanning Columns</h3>
+        <div class="grid grid-cols-3 gap-4 bg-yellow-100 p-4 rounded">
+            <div class="bg-yellow-300 p-2 text-center rounded col-span-2">Span 2 columns</div>
+            <div class="bg-yellow-400 p-2 text-center rounded">Normal</div>
+        </div>
+    </section>
+    <!-- 🔲 End of Grid Section -->
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+     <!-- ✅ Tailwind leading-relaxed Lesson Section -->
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">🔍 What does <code>leading-relaxed</code> mean in Tailwind CSS?</h2>
+        <p class="mb-2">
+            The class <code>leading-relaxed</code> sets the <strong>line height</strong> (the vertical space between lines of text) to make content easier to read.
+        </p>
+
+        <h3 class="text-lg font-semibold mb-2">✅ What it means:</h3>
+        <p>
+            <code>leading-relaxed</code> → <code>line-height: 1.625;</code>
+        </p>
+        <p class="mt-2 mb-4">
+            So, if your text has a font size of <code>16px</code>, the line height will be:
+            <br />
+            <strong>16px × 1.625 = 26px</strong>
+        </p>
+
+        <div class="bg-yellow-100 p-4 rounded mb-4 leading-relaxed">
+            🧾 This is an example paragraph using <code>leading-relaxed</code>. Notice how the lines are comfortably spaced, which improves readability for longer content such as articles, documentation, or educational materials.
+        </div>
+
+        <h3 class="text-lg font-semibold mb-2">📚 Common <code>leading-*</code> values in Tailwind:</h3>
+        <table class="w-full text-left border border-gray-300">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Line Height</th>
+                <th class="p-2 border">Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">leading-none</td><td class="p-2 border">1</td><td class="p-2 border">No spacing between lines</td></tr>
+            <tr><td class="p-2 border">leading-tight</td><td class="p-2 border">1.25</td><td class="p-2 border">Tighter line spacing</td></tr>
+            <tr><td class="p-2 border">leading-snug</td><td class="p-2 border">1.375</td><td class="p-2 border">Slightly tight</td></tr>
+            <tr><td class="p-2 border">leading-normal</td><td class="p-2 border">1.5</td><td class="p-2 border">Normal spacing</td></tr>
+            <tr class="bg-yellow-100 font-semibold"><td class="p-2 border">leading-relaxed</td><td class="p-2 border">1.625</td><td class="p-2 border">Relaxed and readable ✅</td></tr>
+            <tr><td class="p-2 border">leading-loose</td><td class="p-2 border">2</td><td class="p-2 border">Very loose spacing</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="text-lg font-semibold mt-4 mb-2">🧠 Why use <code>leading-relaxed</code>?</h3>
+        <ul class="list-disc list-inside">
+            <li>Improves paragraph readability</li>
+            <li>Reduces visual crowding between lines</li>
+            <li>Perfect for blogs, articles, and teaching content</li>
+        </ul>
+        </section>
+        <!-- 🔍 End of Line Height Section -->
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+<!-- ✅ Tailwind shadow Lesson Section -->
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">🌑 What is <code>shadow</code> in Tailwind CSS?</h2>
+        <p class="mb-4">
+            Tailwind provides utility classes to easily apply different levels of <strong>box shadow</strong> to your elements. Shadows can enhance the appearance by adding depth and focus.
+        </p>
+
+        <h3 class="text-lg font-semibold mb-2">✅ Common Tailwind Box Shadow Classes</h3>
+        <table class="w-full text-left border border-gray-300 mb-4">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">shadow-sm</td><td class="p-2 border">Small shadow</td></tr>
+            <tr><td class="p-2 border">shadow</td><td class="p-2 border">Default medium shadow</td></tr>
+            <tr><td class="p-2 border">shadow-md</td><td class="p-2 border">Medium shadow</td></tr>
+            <tr><td class="p-2 border">shadow-lg</td><td class="p-2 border">Large shadow</td></tr>
+            <tr><td class="p-2 border">shadow-xl</td><td class="p-2 border">Extra large shadow</td></tr>
+            <tr><td class="p-2 border">shadow-2xl</td><td class="p-2 border">Huge shadow</td></tr>
+            <tr><td class="p-2 border">shadow-inner</td><td class="p-2 border">Inner shadow</td></tr>
+            <tr><td class="p-2 border">shadow-none</td><td class="p-2 border">Removes shadow</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="text-lg font-semibold mb-2">✨ Example Button with Shadow</h3>
+        <div class="mb-4">
+            <p class="mb-2">This button uses <code>shadow-lg</code> to give it a large shadow:</p>
+            <button onclick="toggleTheme()" id="iconBtn"
+            class="bg-gray-950 text-white dark:text-black dark:bg-gray-100 rounded-full h-7 w-12 shadow-lg">
+            <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+
+        <h3 class="text-lg font-semibold mb-2">📝 Try It Yourself</h3>
+        <ul class="list-disc list-inside">
+            <li>Change <code>shadow-lg</code> to <code>shadow-sm</code> or <code>shadow-2xl</code> to see the effect.</li>
+            <li>Try <code>shadow-inner</code> inside a light-colored box for a soft inset look.</li>
+        </ul>
+    </section>
+    <!-- 🌑 End of Shadow Section -->
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+    <!-- ✅ Tailwind CSS hover, focus, and transform Lesson Section -->
+
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-4">🖱️ Tailwind CSS: <code>hover</code>, <code>focus</code>, and <code>transform</code></h2>
+
+        <p class="mb-4">
+            Tailwind allows you to add interactive effects using pseudo-classes like <code>hover</code> and <code>focus</code>, and also animate objects using <code>transform</code>.
+        </p>
+
+        <!-- Hover Section -->
+        <h3 class="text-lg font-semibold mb-2">🎯 <code>hover:</code> — When mouse hovers over an element</h3>
+        <p class="mb-2">
+            Use <code>hover:</code> before any utility to apply styles on hover.
+        </p>
+        <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-4">
+            Hover Me
+        </button>
+        <p class="mb-4"><code>hover:bg-blue-700</code> means background turns dark blue when you hover.</p>
+
+        <!-- Focus Section -->
+        <h3 class="text-lg font-semibold mb-2">🔍 <code>focus:</code> — When input is clicked or selected</h3>
+        <input type="text" placeholder="Focus me" class="border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4 block" />
+        <p class="mb-4"><code>focus:ring-2</code> and <code>focus:ring-blue-500</code> add a blue border ring when focused.</p>
+
+        <!-- Transform Section -->
+        <h3 class="text-lg font-semibold mb-2">🚀 <code>transform</code> — Move, scale, or rotate elements</h3>
+        <div class="w-32 h-32 bg-purple-400 transform hover:scale-110 hover:rotate-3 transition duration-300 ease-in-out rounded flex items-center justify-center text-white font-semibold mb-4">
+            Hover me!
+        </div>
+        <p class="mb-2">
+            The <code>transform</code> class enables transformations like:
+        </p>
+        <ul class="list-disc list-inside mb-4">
+            <li><code>hover:scale-110</code> — make it 110% size</li>
+            <li><code>hover:rotate-3</code> — rotate 3 degrees</li>
+            <li><code>hover:translate-x-2</code> — move right</li>
+        </ul>
+
+        <!-- Extra Table -->
+        <h3 class="text-lg font-semibold mb-2">🧰 Common Transform Utilities</h3>
+        <table class="w-full text-left border border-gray-300 mb-4">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 border">Class</th>
+                <th class="p-2 border">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td class="p-2 border">scale-110</td><td class="p-2 border">Scales to 110%</td></tr>
+            <tr><td class="p-2 border">rotate-6</td><td class="p-2 border">Rotates 6°</td></tr>
+            <tr><td class="p-2 border">translate-x-2</td><td class="p-2 border">Moves 0.5rem to right</td></tr>
+            <tr><td class="p-2 border">-translate-y-1</td><td class="p-2 border">Moves 0.25rem upward</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="text-lg font-semibold mt-4 mb-2">✨ Tips:</h3>
+        <ul class="list-disc list-inside">
+            <li>Use <code>transition</code> and <code>duration-300</code> to smooth effects</li>
+            <li>You can combine <code>hover:</code> + <code>transform</code> for animated buttons, cards, images</li>
+            <li>Focus styles help users navigate with keyboard — important for accessibility!</li>
+        </ul> 
+    </section>
+    <!-- 🖱️ End of Hover, Focus, Transform Section -->
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+    <!-- ✅ Tailwind Responsive / Screen Size Lesson Section -->
+
+    <section class="mb-6">
+    <h2 class="text-xl font-semibold mb-2">📱 Tailwind CSS Responsive Breakpoints (Screen Sizes)</h2>
+
+    <p class="mb-4">
+        Tailwind makes responsive design super easy using <strong>mobile-first breakpoints</strong>. You can apply styles that change based on the device’s screen width.
+    </p>
+
+    <h3 class="text-lg font-semibold mb-2">🔹 Format:</h3>
+    <p><code>screen-size:class</code></p>
+    <p class="mb-4">For example: <code>md:text-xl</code> means "apply text-xl when the screen is medium or larger".</p>
+
+    <h3 class="text-lg font-semibold mb-2">📐 Default Breakpoints in Tailwind:</h3>
+    <table class="w-full text-left border border-gray-300 mb-4">
+        <thead class="bg-gray-200">
+        <tr>
+            <th class="p-2 border">Prefix</th>
+            <th class="p-2 border">Min Width</th>
+            <th class="p-2 border">Device Type</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td class="p-2 border">sm</td><td class="p-2 border">640px</td><td class="p-2 border">Small devices (e.g., phones)</td></tr>
+        <tr><td class="p-2 border">md</td><td class="p-2 border">768px</td><td class="p-2 border">Medium devices (e.g., tablets)</td></tr>
+        <tr><td class="p-2 border">lg</td><td class="p-2 border">1024px</td><td class="p-2 border">Large devices (e.g., laptops)</td></tr>
+        <tr><td class="p-2 border">xl</td><td class="p-2 border">1280px</td><td class="p-2 border">Extra large (e.g., desktops)</td></tr>
+        <tr><td class="p-2 border">2xl</td><td class="p-2 border">1536px</td><td class="p-2 border">Big screens (e.g., TVs, monitors)</td></tr>
+        </tbody>
+    </table>
+
+    <h3 class="text-lg font-semibold mb-2">🎯 Example</h3>
+    <p class="mb-2">This heading will be small on phones, but grow on bigger screens:</p>
+    <h2 class="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-4xl text-blue-600 font-bold">
+        🌟 I grow bigger on larger screens!
+    </h2>
+
+    <h3 class="text-lg font-semibold mt-6 mb-2">🧠 Tips:</h3>
+    <ul class="list-disc list-inside">
+        <li>Tailwind is mobile-first: base styles come first, then add larger screen styles.</li>
+        <li>You can use any utility with breakpoints: <code>px-4</code>, <code>text-center</code>, <code>hidden</code>, etc.</li>
+        <li>Combine with flex/grid for beautiful responsive layouts!</li>
+    </ul>
+</section>
+<!-- 📱 End of Responsive Screen Sizes Section -->
+
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+<!-- ✅ Tailwind Visibility Utilities Only -->
+
+<section class="mb-6">
+  <h2 class="text-xl font-semibold mb-4">🙈 Built-in Visibility Utility Classes in Tailwind CSS</h2>
+
+  <p class="mb-4">
+    Tailwind CSS includes <strong>built-in utility classes</strong> to control the visibility of elements — without writing custom CSS.
+  </p>
+
+  <!-- Hidden -->
+  <h3 class="text-lg font-semibold mb-2"><code>hidden</code></h3>
+  <p class="mb-2">
+    The <code>hidden</code> class completely removes the element from the layout by applying <code>display: none;</code>.
+  </p>
+  <div class="hidden bg-red-200 p-4 rounded mb-4">
+    😶 You can't see me because I'm <code>hidden</code>!
+  </div>
+
+  <!-- Visible / Invisible -->
+  <h3 class="text-lg font-semibold mb-2"><code>invisible</code> vs. <code>visible</code></h3>
+  <p class="mb-2">
+    Use <code>invisible</code> to hide an element but still keep its space in the layout. Use <code>visible</code> to reverse it.
+  </p>
+  <div class="flex gap-4 mb-4">
+    <div class="bg-green-200 p-4 rounded visible">I'm visible</div>
+    <div class="bg-yellow-200 p-4 rounded invisible">You can't see me but I take space</div>
+  </div>
+  <p class="mb-4"><code>invisible</code> = <code>visibility: hidden;</code> &nbsp;&nbsp; <code>visible</code> = <code>visibility: visible;</code></p>
+
+  <!-- Responsive Example -->
+  <h3 class="text-lg font-semibold mb-2">📱 Responsive Visibility</h3>
+  <p class="mb-2">
+    You can use responsive prefixes like <code>md:hidden</code> or <code>lg:visible</code> to show/hide elements on specific screen sizes.
+  </p>
+  <div class="bg-blue-200 p-4 rounded mb-4 md:hidden">
+    I disappear on medium screens and above (using <code>md:hidden</code>).
+  </div>
+
+  <!-- Summary Table -->
+  <h3 class="text-lg font-semibold mb-2">📋 Summary of Visibility Utilities</h3>
+  <table class="w-full text-left border border-gray-300 mb-4">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="p-2 border">Class</th>
+        <th class="p-2 border">Effect</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="p-2 border"><code>hidden</code></td>
+        <td class="p-2 border">Removes from layout (<code>display: none;</code>)</td>
+      </tr>
+      <tr>
+        <td class="p-2 border"><code>invisible</code></td>
+        <td class="p-2 border">Hidden but keeps space (<code>visibility: hidden;</code>)</td>
+      </tr>
+      <tr>
+        <td class="p-2 border"><code>visible</code></td>
+        <td class="p-2 border">Makes invisible elements visible again</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="italic text-sm text-gray-400">💡 Tip: Combine with responsive prefixes like <code>md:hidden</code>, <code>sm:invisible</code>, or <code>lg:visible</code> to control visibility across screen sizes.</p>
+</section>
+
+<!-- 🙈 End of Built-in Utility Class Section -->
+ 
+    <div class="my-4 border-t border-b border-black dark:border-yellow-600"></div>
+    <div class="my-4 border-t border-b border-green-500 dark:border-white"></div>
+
+
+
+
+  </div>
+  <script>
+    function toggleTheme() {
+	  document.documentElement.classList.toggle('dark');
+	}
+ 
+  </script>
+
+</body>
+</html>

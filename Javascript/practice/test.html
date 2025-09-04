@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+            #header{
+                font-size: 24px;
+                transition: font-size 2s;
+                opacity:0.2;
+            }
+      
+    </style>
+</head>
+<body>
+    <h1 id="header">Welcome to DOM Manipulation</h1>
+    <p class="text">This is a paragraph</p>
+    <p class="text">This is another paragraph</p>
+    <button id="changeText">Change Text</button>
+    <br>
+    <script>
+
+        let changeText=document.getElementById("changeText")
+        changeText.addEventListener("click",() => {
+            document.getElementsByClassName("text")[0].style.backgroundColor="black"
+            const header=document.getElementById("header");
+            header.style.opacity=0.6;
+            header.style.fontSize="48px";
+        })
+
+        document.body.bgColor="gray";
+
+        //To know the change of the text color and font-size of header
+        //This is written by id
+        let title=document.getElementById("header")
+        title.style.color="red";
+        title.style.fontSize="28px";
+        //title.innerText="Welcome to Js"//display:none;
+
+        //This is written by class to change the text color of first pargagraph
+        //When you write by means of "class", you must notice that "p" it can exist another
+        //So you need to write index //eg.[0] for first paragraph
+        document.getElementsByClassName("text")[0]
+        .style.color="green";
+
+        document.getElementsByClassName("text")[1]
+        .style.backgroundColor="brown";
+
+
+        //This is a simple function example but you must write multiple steps
+        let firstNumber=10;
+        let secondNumber=20;
+        let result=firstNumber * secondNumber
+        document.write(result);
+        
+        document.write("<br>")
+
+        firstNumber=100;
+        secondNumber=200;
+        result=firstNumber * secondNumber;
+        document.write(result+"<br>");
+
+        //I don't want to wirte multiple steps, so let's abstract that
+        //You need a function .If you call a function,you need to be rewritten it next time.
+        function Ans(name,fnum,snum){
+            let sum=fnum+snum;
+            document.write(`Hello ${name}. The sum of two number is: ${sum}`+"<br>")
+        }
+        Ans("James",20,30);
+        Ans("Mary",40,60);
+
+
+
+        //If you want to change the text from body in js
+        //There are 3 ways.
+        //1. innerHTML(if there is the tag in the text written)
+        //2. innerText(When you want to join in css ,if you use "display=none" in css,it is used)
+        //3. textContent(it is the fastest among 3 ways)(it don't join in css)this is normal text
+
+
+    </script>
+</body>
+</html>

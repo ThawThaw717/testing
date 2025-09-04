@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .grid-container{
+            display: grid;
+            background-color: lightblue;
+            grid-template-columns: 200px 200px;
+            grid-template-rows: 150px 150px;
+            gap:10px;
+            padding:10px;
+            margin: 30px;
+            border-radius: 10px;
+            border: 2px solid blue;
+        }
+        .grid-item{
+            background-color: burlywood;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color:white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+    </div>
+</body>
+</html>

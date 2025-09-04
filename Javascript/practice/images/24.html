@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shuffle</title>
+</head>
+<body>
+    <h1>Image Shuffle Visualization</h1>
+    <div id="cards-container"></div>
+    <button onclick="shuffle()">Shuffle Cards</button>
+    <script>
+        /*const array =[1,2,3,4];
+        //i=3 //i=2 //i=1
+        for(let i=array.length-1 ; i>0 ; i--){
+            let j= Math.floor(Math.random()*(i+1))//0 and 3
+            //j=2   //j=1 //j=0
+            [array[i],array[j]]= [array[j], array[i]];//swap
+            //array[3]=4//array[2]=3  //array[2]=3, array[3]=4
+            //array = [1,2,4,3]
+            //array[2]=4//array[1]=2  //array[1]=2, array[2]=4
+            //array = [1,4,2,3]
+            //array[1]=4//array[0]=1  //array[0]=1, array[1]=4
+            //array = [4,1,2,3]
+        }*/
+
+        let cardsContainer=document.createElement('');
+        const images=[
+            "images/nature.webp",
+            "images/nature1.webp",
+            "images/flower.webp",
+            "images/sky.webp",
+            "images/waterfall.webp",
+            "images/butterfly.webp"
+        ]
+
+        for (let i = 0; i < images.length; i++) {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            const img= document.createElement('img');
+            img.src =images[i];
+            card.appendChild(img);
+            cardsContainer.appendChild(card);
+            
+        }
+        
+
+        function suffle(arr){
+           for(let i=arr.length-1 ; i>0 ; i--){
+            let j= Math.floor(Math.random()*(i+1))
+            [arr[i],arr[j]]= [[arrj], arr[i]];
+            }
+            return arr;
+        }
+        
+    </script>
+
+</body>
+</html>

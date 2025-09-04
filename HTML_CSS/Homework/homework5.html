@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+        } 
+        body{
+            background-color: lightgray; 
+        
+        }
+        .container{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap:20px;
+            transition:0.3s;
+            padding:50px
+        } 
+        .card{
+            background-color: white;
+            padding:20px;
+            text-align: center;
+            width: 300px;
+            border-radius:20px ;
+            box-shadow: 0px 0px 10px gray;
+        }
+        .role { 
+                font-size: 18px; 
+                margin: 10px 0px ;
+        }
+        .profile-img{
+            border-radius: 50%;
+            object-fit: cover;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+        }
+        button{
+            background-color: darkblue;
+            color:white;
+            padding:5px 10px;
+            margin-top: 15px;
+            border:none;
+            border-radius: 5px;
+        }
+        button:hover{
+            background-color: green;
+        }
+        .toggle-switch { 
+                position: absolute; 
+                top: 20px; 
+                right: 20px; 
+                width: 50px; 
+                height: 26px; 
+                background-color: gray; 
+                border-radius: 34px; 
+                cursor: pointer; 
+                box-shadow: inset 0px 5px 10px rgba(0,0,0,0.4),inset 0px -5px 10px rgba(255,255,255,0.4);
+        } 
+        .toggle-switch::after { 
+            content: "";
+            position: absolute; 
+            width: 20px; 
+            height: 20px; 
+            left: 3px; 
+            top: 3px; 
+            background-color: white; 
+            border-radius: 50%; 
+            transition: 0.4s; 
+        } 
+        #toggle:checked + .toggle-switch  { 
+            background-color: #007bff; 
+        } 
+        #toggle:checked + .toggle-switch::after { 
+            transform: translateX(24px); 
+        }    
+        #toggle:checked + .toggle-switch + .container {
+            background-color: rgb(58, 55, 55);
+        }
+        #toggle:checked + .toggle-switch + .container .card{
+            background-color: rgb(5, 5, 39);
+            color:gray;
+        }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="toggle" hidden>
+        <label for="toggle" class="toggle-switch">
+        </label> 
+        <div class="container">
+        <div class="card">
+            <img src="https://th.bing.com/th/id/OIP.kh6F5Ijj2efrGC0wjuItKwHaHa?pid=ImgDet&w=191&h=191&c=7" alt="Jane" class="profile-img">
+            <h2>Jane Doe</h2>
+            <p class="role">Frontend Developer</p>
+            <p>Loves crafting beautiful UI/UX and turning ideas into code. React & CSS enthusiast.</p>
+            <button>Contact</button>
+        </div>
+        <div class="card">
+            <img src="https://th.bing.com/th/id/OIP.txNrLIOKqiU10EM6vjwdpwHaHa?pid=ImgDet&w=191&h=191&c=7" alt="Mark" class="profile-img">
+            <h2>Mark Liu</h2>
+            <p class="role">UI/UX Designer</p>
+            <p>Passionate about minimal design and user- friendly experiences. Loves Figma & prototying.</p>
+            <button>Contact</button>
+        </div>
+        <div class="card">
+            <img src="https://th.bing.com/th/id/OIP._JPF3I-IcVrbJ8UFowCYZAHaHr?w=191&h=198&c=7&r=0&o=5&pid=1.7" alt="Ana" class="profile-img">
+            <h2>Ana Silva</h2>
+            <p class="role">Full Stack Dev</p>
+            <p>Backend ninija & frontend wizard. Always exploring new technologies and frameworks.</p>
+            <button>Contact</button>
+        </div>
+    </div>
+
+</body>
+</html>

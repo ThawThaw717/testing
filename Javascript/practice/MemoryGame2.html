@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #373b44;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.header {
+  font-size: 6vmin;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-family: sans-serif;
+  color: #fff;
+  text-shadow: 1vmin 1vmin 3vmin #0004;
+}
+
+.game-container {
+  width: 90vmin;
+  /* height: 60vmin; */
+  background: #f0f0f0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: 0 0 2vmin 1vmin #5552;
+  border-radius: 2vmin;
+  padding: 2vmin;
+    margin:2vmin;
+}
+
+.game-container .card {
+  width: 17vmin;
+  height: 17vmin;
+  background: #fbf8f8;
+  margin: 1vmin auto;
+  position: relative;
+  box-shadow: 0 0 1vmin #0002;
+  border-radius: 1vmin;
+}
+
+.game-container .card .front,
+.game-container .card .back {
+  width:100% ;
+  height: 100%;
+  border-radius: 1vmin;
+  position: absolute;
+}
+
+/*.game-container .card .front {
+  background: rgb(241, 225, 225);
+  z-index: 0;
+  
+}*/
+    .game-container .card .back {
+        display: none;
+    }
+     .card.show .back{
+        display: block;
+    }
+
+
+
+    .game-container .card .back img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 1vmin;
+  
+    }
+
+     .bar {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        width: 90vmin;
+        background: #f0f0f0;
+        box-shadow: 0 0 2vmin 1vmin #5552;
+        border-radius: 2vmin;
+        padding: 2vmin;
+        margin:2vmin;
+
+     }
+
+    .bar > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+        width: 30vmin;
+        height: 90%;
+     }
+
+    .bar p, 
+    .bar span {
+        margin: 0;
+        color: cadetblue;
+        font-family:Georgia, 'Times New Roman', Times, serif;
+        font-size: 2.8vmin;
+     }
+
+    .bar .start button {
+        border: none;
+        background: lightslategray;
+        padding: 2vmin 4vmin;
+        border-radius: 2vmin;
+        font-size: 2.8vmin;
+        color: antiquewhite;
+        outline: none;
+        box-shadow: 0 0 4vmin #f004;
+     }  
+
+
+
+    @media only screen and (max-width : 500px) {
+    .game-container {
+    width: 70vw;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+    .game-container .card {
+    width: 20vmin;
+    height: 20vmin;
+  }
+
+}
+
+    </style>
+
+</head>
+<body>
+  
+  <p class="header">Memory Game <a href="index2.html" style="font-size: 2vmin; color: red;">Another one</a></p>
+
+  <div class="youtube-button">
+        <a href="https://youtu.be/fYjQH6vvdr4">Youtube Tutorial</a>
+    </div>
+
+  <div class="game-container">
+
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="front"></div>
+      <div class="back"><img src="" alt=""></div>
+    </div>
+
+  </div>
+<!-- .bar>div*4>p+span -->
+
+  <div class="bar">
+  
+    <div class="move">
+      <p>Moves </p>
+      <span>0</span>
+    </div>
+    <div class="score">
+      <p>Scores</p>
+      <span>0</span>
+    </div>
+    <div class="timer">
+      <p>Time taken</p>
+      <span>00:00</span>
+    </div>
+    <div class="start">
+       <button>Start</button>
+    </div>
+  </div>
+
+    <script>
+
+      let firstCard = null;
+      let secondCard = null;
+      let move = 0;
+      let score = 0;
+      let sec  = 0;
+      let min = 0;
+
+      let boardLocked = true;
+      const start = document.querySelector('.start button');
+        
+        const images = [
+            "images/nature.webp",
+            "images/nature1.jpg",
+            "images/flower.jpg",
+            "images/sky.webp",
+            "images/waterfall.webp",
+            "images/butterfly.webp",
+            "images/nature.webp",
+            "images/nature1.jpg",
+            "images/flower.jpg",
+            "images/sky.webp",
+            "images/waterfall.webp",
+            "images/butterfly.webp"
+        ]
+
+
+        function startTimer(){
+            setInterval(()=>{
+                sec++;
+                if(sec===60){
+                    min++;
+                    sec=0;
+                }
+            })
+        }
+
+
+        function shuffle(arr){
+          for(let i = arr.length-1; i > 0; i--){
+            const j = Math.floor(Math.random()*(i+1));
+            [arr[i], arr[j]] =   [arr[j], arr[i]];
+          }
+          return arr;
+        }
+
+        shuffle(images);
+
+        const cards = document.querySelectorAll('.card');
+
+       function showImages(){
+          cards.forEach((card,i) => {
+          card.classList.remove('show');
+          card.querySelector('.back img').src = images[i];
+        })
+       }
+
+       function updateMove(){
+            document.querySelctor('.move .span').textContent =move
+       }
+       cards.forEach(card =>{
+            card.addEventListener('click',()=>{
+                if(boardLocked)return;
+
+                if(card.classList.contains('show'))return;
+                card.classList.add('show');
+
+                if(!firstCard){
+                    firstCard=card;
+
+                }else{
+                    move++;
+                    updateMove()
+                    secondCard=card;
+                    if(firstCard.querySelector('.back img').src === secondCard.querySelector('.back img').src){
+                        score++;
+                        document.querySelector('.score span ').textContent= score;
+                        firstCard =null;
+                        secondCard =null;
+                    }
+                    else{
+                        boardLocked=true;
+                        setTimeout(()=>{
+                            firstCard.classList.remove('show');
+                            secondCard.classList.remove('show');
+                            firstCard=null;
+                            secondCard=null;
+                            boardLocked=false;
+                        },1000)
+                    }
+                }
+            })
+       })
+       start.addEventListener('click',()=>{
+        if(boardLocked) {
+          start.textContent = "Stop";
+          showImages();
+          boardLocked = false;
+        }
+       });
+
+
+       // console.log(shuffle(images));
+
+   
+
+    </script>
+</body>
+</html>

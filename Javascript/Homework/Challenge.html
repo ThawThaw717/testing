@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Document</title>
+</head>
+<body>
+  
+  <input type="text" id="input" placeholder="Enter name or age">
+  <button onclick="btn()">Add</button>
+  <br><br>
+
+  <h2>Nationality</h2>
+  <table border="1" width="200px">
+    <tbody>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+      </tr> 
+    </tbody> 
+    <tbody id="tablebody">
+    </tbody>
+  </table>
+
+  <script>
+    function btn() {
+      const input = document.getElementById('input').value.trim();
+      const table = document.getElementById('tablebody');
+      const tr = document.createElement('tr');
+      const nametd = document.createElement('td');
+      const agetd = document.createElement('td');
+
+      if (input === "") {
+        alert("Please enter something.");
+        return;
+      }
+
+      if (!isNaN(input)) {
+        agetd.textContent = input;
+      } else {
+        nametd.textContent = input;
+      }
+
+      tr.appendChild(nametd);
+      tr.appendChild(agetd);
+      table.appendChild(tr);
+
+      document.getElementById('input').value = ""; 
+    }
+  </script>
+
+</body>
+</html>

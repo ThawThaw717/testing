@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+
+        @layer components{
+            .tile{
+                @apply border-2 border-white min-h-[100px] rounded-lg text-4xl
+                flex justify-center items-center font-bold cursor-pointer 
+                transition-all duration-300 transform hover:scale-105 hover:bg-white/10;
+                
+            }
+        }
+
+        
+    </style>
+</head><!--br=bottom right-->
+<body class="bg-gradient-to-br from-black via-gray-800  to-gray-900 min-h-screen flex flex-col justify-center items-center ">
+    <div class="flex items-center gap-6 ">
+        <div class="flex flex-col items-center ">
+            <h1 class="text-white text-5xl md:text-4xl font-extrabold mb-6">Tic-Tac-Toe</h1>
+            <div class="box grid grid-cols-3 gap-4 w-[320px] "></div>
+        </div>
+
+        <div class="flex flex-col items-center text-white space-y-2 text-2xl">
+            <span>Player</span>
+            <span class=" player text-green-500 ">X</span>
+            <span>'s turn</span>
+            <button onclick="reset" class=" reset bg-orange-500 px-4 py-2 rounded-lg text-xl hover:bg-red-600 mt-8 ">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        
+       
+        const player =document.querySelector('.player');
+        const resetBtn = document.querySelector('.reset');
+
+        let board =['','','','','','','','',''];
+        //board[3]=currentPlayer;
+        //console.log(board.includes('');)
+
+        let isGameOn = true;
+        let currentPlayer="X";
+        const winnerState =[
+            [0,1,2],//rows
+            [3,4,5],
+            [6,7,8],
+            [0,3,6],//coloums
+            [1,4,7],
+            [2,4,6],
+            [0,4,8]
+        ]
+        for(let i=0; i<9; i++){
+            const div = document.createElement('div');
+            div.classList.add('tile')
+            document.querySelector('.box').appendChild(div);
+        }
+
+
+        function isEqual(){
+            for (const state of winnerState) {
+                    //console.log(state)
+                    const [a,b,c]= state;
+                    //console.log(x)
+                    
+                    //board[x] = 
+                    //board[y] =
+                    //board[z] = board[2] = X 
+                    //you choose index2 = z==>X
+                    console.log(board[x],board[y],board[z])
+                    if(board[a]    &&    board[a] === board[b]     &&     board[a] === board[c]){
+                        //console.log(currentPlayer, "won")
+                        isGameOn = false;
+                    }
+                    
+                }
+
+                //array/string.includes('value') -->T/F
+                if(!board.includes('')){
+                    console.log("It is a tie.");
+                    isGameOn = false;
+                }
+        }
+
+        const tiles =document.querySelectorAll(".tile");
+        tiles.forEach((tile , index)=>{
+            tile.addEventListener('click',()=>{
+
+
+                if(board[index]) return;
+                if(!isGameOn) return;
+
+                tile.textContent =currentPlayer;
+                //console.log(index);
+                board[index] = currentPlayer;
+                //console.log(board);
+
+                isEqual();
+                
+                if(isGameOn){
+                    currentPlayer = currentPlayer === "X" ? "0" : "X" ;
+                } 
+            })
+        })
+
+        
+       
+        
+    </script>
+</body>
+</html>

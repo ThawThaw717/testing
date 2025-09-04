@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transition Example</title>
+    <style>
+        .header {
+            font-size: 24px;
+            transition: font-size 2s;
+            display:none;
+        }
+   
+    </style>
+</head>
+<body>
+   
+   <h1 id="header"></h1>
+    <p class="text">This is a paragraph.</p>
+    <p class="text">This is another paragraph.</p>
+    <button id="changeText">Change Text</button>
+    <br />
+    
+    <script>
+        let changeText= document.getElementById("changeText")[1]; 
+        changeText.addEventListener("click",() =>{
+            header.innerText="This is a first Paragraph"
+            text.innerText="This is a first Paragraph"
+        })
+
+        
+        document.body.bgColor = "lightblue";
+        let title = document.getElementById("header");
+        title.style.color = "red";
+        title.style.fontSize = "50px";
+        title.innertext = "Welcome to JavaScript";
+
+        
+
+        
+        document.getElementsByClassName("text")[1].style.color = "green";
+        document.getElementsByClassName("text")[0].style.bgColor = "brown"
+
+        let firstNumber = 10;
+        let secondNumber = 20;
+        let product = firstNumber * secondNumber;
+            document.write(product);
+            document.write("<br />")
+        firstNumber = 100;
+        secondNumber = 200;
+        product = firstNumber * secondNumber;
+            document.write(product)
+
+        firstNumber = 1000;
+        secondNumber = 2000;
+        product = firstNumber * secondNumber;
+            document.write("<br />")
+            document.write(product);
+
+        //innerHTMl 
+        //innerText
+        //textContent
+    
+        
+    </script>
+</body>
+</html>

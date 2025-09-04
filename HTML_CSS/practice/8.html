@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding:0;
+
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: aquamarine;
+
+        }
+        div{
+            background-color: white;
+            border-radius: 10px;
+            width: 290px;
+            padding: 230px 20px 35px 20px;
+            position:relative;
+            overflow: hidden;
+        }
+        .div1{
+            background-image: url(https://i1.wp.com/eatlivetraveldrink.com/wp-content/uploads/2019/03/holland-tulips2.jpg?resize=1440%2C1086&ssl=1);
+            background-size: 360px 210px;
+            background-repeat: no-repeat;
+        }
+        .div2{
+            position:absolute;
+            top:26%;
+            left:-17%;
+            background-color: red;
+            color:white;
+            padding: 12px 25%;
+            transform:rotate(-45deg);
+            transform-origin: top left;
+        }
+    </style>
+</head>
+<body>
+    <div class="div1">
+        <div class="div2">New!</div>
+        <h1>Spring Garden Tips</h1>
+        <p>Learn the best ways to prep your garden for the season!</p>
+    </div>
+</body>
+</html>

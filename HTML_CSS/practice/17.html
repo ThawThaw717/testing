@@ -1,0 +1,121 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+    <head> 
+        <meta charset="UTF-8" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+        <title>Profile Cards</title> 
+        <link rel="stylesheet" href="styles.css"/> 
+        <style>
+            /* Base Theme Variables */ :root { 
+                --bg-color: #f0f5f5; 
+                --text-color: #000; 
+                --card-bg: #fff; 
+                --button-bg: #007bff; 
+            } 
+            /* Dark Theme Variables */ 
+            #toggle:checked ~ .container { 
+                --bg-color: #2e2e3a; 
+                --text-color: #fff; 
+                --card-bg: #3c3c4f; 
+            } 
+            /* Global Styles */ 
+            body { 
+                background-color: var(--bg-color); 
+                color: var(--text-color); 
+                font-family: Arial, sans-serif; 
+                transition: 0.3s ease; 
+                padding: 40px; 
+            } 
+            .container { 
+                display: flex; 
+                flex-direction: column; 
+                align-items: center; 
+                gap: 30px; 
+            }
+             /* Toggle Switch */ 
+             .toggle-switch { 
+                position: absolute; 
+                top: 20px; 
+                right: 20px; 
+                width: 50px; 
+                height: 26px; 
+                background-color: #ccc; 
+                border-radius: 34px; 
+                cursor: pointer; 
+            } 
+            .toggle-switch::before { 
+                content: "";
+                position: absolute; 
+                width: 20px; 
+                height: 20px; 
+                left: 3px; 
+                top: 3px; 
+                background-color: white; 
+                border-radius: 50%; 
+                transition: 0.4s; 
+            } 
+            #toggle:checked + .toggle-switch { 
+                background-color: #007bff; 
+            } 
+            #toggle:checked + .toggle-switch::before { 
+                transform: translateX(24px); 
+               
+            } 
+            /* Card Styles */ 
+            .card { 
+                background-color: var(--card-bg); 
+                border-radius: 15px; 
+                padding: 30px; 
+                width: 300px; 
+                text-align: center; 
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+                transition: background 0.3s ease, color 0.3s ease; 
+            } 
+            .profile-img { 
+                width: 100px; 
+                height: 100px; 
+                object-fit: cover; 
+                border-radius: 50%; 
+                margin-bottom: 15px; 
+            } 
+            .role { 
+                font-size: 16px; 
+                margin-top: 0; 
+            } 
+            .desc { 
+                font-size: 14px; 
+                margin: 10px 0 20px; 
+            } 
+            .contact-btn { 
+                background-color: var(--button-bg); 
+                color: white;
+                border: none; 
+                padding: 10px 20px; 
+                border-radius: 8px; 
+                cursor: pointer; 
+                transition: background-color 0.3s ease; 
+            } 
+            .contact-btn:hover { 
+                background-color: #0056b3; 
+            }
+        </style>
+    </head> 
+    <body> 
+        <input type="checkbox" id="toggle" hidden> 
+        <label for="toggle" class="toggle-switch">
+        </label> 
+        <div class="container"> 
+            <div class="card"> 
+                <img src="https://th.bing.com/th/id/OIP.kh6F5Ijj2efrGC0wjuItKwHaHa?pid=ImgDet&w=191&h=191&c=7" alt="Jane Doe" class="profile-img"/> 
+                <h2>Jane Doe</h2> 
+                <p class="role">Frontend Developer</p> 
+                <p class="desc"> Loves crafting beautiful UI/UX and turning ideas into code. React & CSS enthusiast. </p> 
+                <button class="contact-btn">Contact</button> 
+            </div> 
+            <div class="card"> 
+                    <img src=https://th.bing.com/th/id/OIP._JPF3I-IcVrbJ8UFowCYZAHaHr?w=191&h=198&c=7&r=0&o=5&pid=1.7 alt="Mark Liu" class="profile-img"/> 
+                    <h2>Mark Liu</h2> 
+                    <p class="role">UI/UX Designer</p> 
+                    <p class="desc"> Passionate about minimal design and user-friendly experiences. Loves Figma & prototyping. </p> 
+            </div> </div> </body> 
+</html>

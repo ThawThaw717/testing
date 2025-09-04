@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.col-4 {
+  grid-column:  auto / span 4;
+}
+
+.col-3 {
+  grid-column: auto / span 3;
+}
+
+.col-5 {
+  grid-column: auto / span 5;
+}
+
+.col-6 {
+  grid-column: auto / span 6;
+}
+
+.col-7 {
+  grid-column: auto / span 7;
+}
+
+.col-12 {
+  grid-column: auto / span 12;
+}
+
+
+.box {
+  padding: 1rem;
+  background-color: #74b9ff;
+}
+
+.box:nth-child(even) {
+  background-color: #a29bfe;
+}
+
+.min-h-60px {
+  min-height: 60px;
+}
+
+.min-h-150px {
+  min-height: 150px;
+}
+
+.min-h-300px {
+  min-height: 300px;
+}
+
+
+
+.grid-container{
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: blue;
+}
+.g12{
+  display: grid;
+  grid-template-columns: repeat(12,1fr);
+  gap:10px;
+  
+  margin-bottom:10px;
+}
+.item{
+  background-color: black;
+  padding: 1rem;
+}
+.col4{
+  grid-column: auto / span 4;
+}
+.min-h-70px {
+  min-height: 70px;
+}
+.col6{
+  grid-column: auto / span 6;
+}
+.min-h-160px{
+  min-height: 160px;
+}
+    </style>
+</head>
+<body> 
+    <div class="container">
+        <div class="grid-12">
+          <div class="box col-4 min-h-60px"></div>
+          <div class="box col-4 min-h-60px"></div>
+          <div class="box col-4 min-h-60px"></div>
+        </div>
+     
+        <div class="grid-12">
+          <div class="box col-6 min-h-150px"></div>
+          <div class="box col-6 min-h-150px"></div>
+        </div>
+      
+        <div class="grid-12">
+          <div class="box col-3 min-h-300px"></div>
+          <div class="box col-3 min-h-300px"></div>
+          <div class="box col-3 min-h-300px"></div>
+          <div class="box col-3 min-h-300px"></div>
+        </div>
+      
+        <div class="grid-12">
+          <div class="box col-7 min-h-150px"></div>
+          <div class="box col-5 min-h-150px"></div>
+        </div>
+      
+        <div class="footer">
+          <div class="box min-h-60px"></div>
+        </div>
+      </div>
+
+
+      <div class="grid-container">
+        <div class="g12">
+          <div class="item col4 min-h-70px"></div>
+          <div class="item col4 min-h-70px"></div>
+          <div class="item col4 min-h-70px"></div>
+        </div>
+        <div class="g12">
+          <div class="item col6 min-h-160px"></div>
+          <div class="item col6 min-h-160px"></div>
+        </div>
+
+      </div>
+</body>
+</html>

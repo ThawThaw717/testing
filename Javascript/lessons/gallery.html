@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+        
+
+        /*
+        ============================================================
+                    1.CSS variables for Theme Management
+        ============================================================
+        */
+        :root{
+
+            /*Light Theme Colors*/
+            --color-bg-light: lightgrey;
+            --color-text-light: #333;
+            --color-header-bg-light: #fff;
+            --color-button-hover-light: #111;
+            --color-button-hover-text-light:#ccc;
+            --color-overlay-bg-light: rgba(185,100,0,0.8);
+            --color-footer-bg-light:white;
+            --color-footer-bg-dark:black;
+            /* Font Sizes */
+            --font-size-base:16px;
+            --font-size-large:2.5rem;
+            --font-size-medium:1.2rem;
+            --font-size-small:0.9rem;
+
+            /*transition duration*/
+            --transition-duration:0.3s;
+        }
+
+         /*
+        ============================================================
+                    2. Reset and Base Styles
+        ============================================================
+        */
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: var(--color-bg-light);
+            color:var(--color-text-light);
+            line-height: 1.6;
+        }
+
+         /*
+        ============================================================
+                    3. Header Styles
+        ============================================================
+        */
+        header{
+            background-color: var(--color-header-bg-light);
+            position: sticky;
+            top:0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding:1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        header h1{
+            font-size:var(--font-size-large);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-control {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        #searchBar {
+            border: 1px solid gray;
+            border-radius: 30px;
+            padding: 0.6rem 1.2rem;
+        }
+
+        #searchBar:focus{
+            outline: none;
+        }
+
+        #themeToggle{
+            border:none;
+            background: none;
+            font-size: 1.5rem;
+        }
+
+          /*
+        ============================================================
+                    4. Navigation Styles
+        ============================================================
+        */
+
+        nav ul{
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;/*some of all elements are down the new line when screen full .*/
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        nav .filter-btn{
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap:0.5rem;
+            font-size: var(--font-size-small);
+           /* transition: background-color var(--transition-duration), color var(--transition-duration), transform var(--transition-duration);*/
+            transition: all 0.3s;
+        }
+
+        nav .filter-btn:hover{
+            background-color: var(--color-button-hover-light);
+            color:var(--color-button-hover-text-light);
+            transform: translateY(-3px);
+        }
+
+           /*
+        ============================================================
+                    5. Gallery Styles
+        ============================================================
+        */
+        .gallery{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px/*min*/, 1fr/*max*/));
+            gap: 1rem;
+            width:1400px;
+            margin:0 auto;
+            padding: 2rem 1rem ;
+        }   
+
+        .gallery-item{
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(210, 2, 2, 0.1);
+            transition: transform var(--transition-duration);
+        }
+
+        .gallery-item:hover{
+            transform: scale(1.1);
+        }
+
+        .gallery-item img{
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .overlay{
+            position: absolute;
+            bottom:0;
+            color:white;
+            padding: 1rem;
+            text-align: center;
+            background-color:var(--color-overlay-bg-light) ;
+            width:100%;
+            overflow: hidden;
+            transform: translateY(100%);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .gallery-item:hover .overlay{
+            transform:translateY(0);
+        }
+
+        .overlay h3{
+            font-size: var(--font-size-medium);
+            margin-bottom: 0.6rem;
+            font-weight: 700px;
+        }
+
+        .overlay p{
+            line-height: 1.4;
+            font-size: var(--font-size-small);
+        }
+
+           /*
+        ============================================================
+                    6. Footer
+        ============================================================
+        */
+
+        footer{
+            background-color: var(--color-footer-bg-light);
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem 1rem;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        footer a{
+            text-decoration: none;
+            color: inherit;
+            margin:0 0.5rem;
+        }
+
+
+
+
+           /*
+        ============================================================
+                    5. JS
+        ============================================================
+        */
+        body.dark-mode, header.dark.mode, footer.dark-mode{}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1><i class="fa-solid fa-code"></i>My Portfolio</h1>
+            <div class="header-control" >
+                <input type="text" id="searchBar" placeholder="Search Projects...">
+                <button id="themeToggle" aria-label="Toggle Dark/Light Mode"><i class="fa-solid fa-moon"></i></button>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><button class="filter-btn" data-filter="all"><i class="fa-solid fa-table"></i>All</button></li>
+                    <li><button class="filter-btn" data-filter="web"><i class="fa-solid fa-laptop-code"></i>Web Design</button></li>
+                    <li><button class="filter-btn" data-filter="graphic"><i class="fa-solid fa-palette"></i>Graphic Design</button></li>
+                    <li><button class="filter-btn" data-filter="photography"><i class="fa-solid fa-camera"></i>Photography</button></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="gallery">
+            <!-- Web Project-->
+             <div class="gallery-item" data-category="web" >
+                <img src="https://www.bing.com/th/id/OIP.egpH5rNSCfNOtlkgCjDRPgHaFj?w=132&h=100&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="">
+                <div class="overlay">
+                    <h3>Web Project</h3>
+                    <p>A responsive website for a local business</p>
+                </div>
+             </div>
+
+             <!--Graphic-->
+             <div class="gallery-item" data-category="graphic">
+                <img src="https://www.bing.com/th/id/OIP.XrSOX1AGMUcWNqmEjKcJVQHaE8?w=147&h=100&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="">
+                <div class="overlay">
+                    <h3>Web Project</h3>
+                    <p>A responsive website for a local business</p>
+                </div>
+             </div>
+
+             <div class="gallery-item" data-category="photography">
+                <img src="https://www.bing.com/th/id/OIP.PjjY24DPOxHnzwQNqDV_GAHaGc?w=137&h=106&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="">
+                <div class="overlay">
+                    <h3>Web Project</h3>
+                    <p>A responsive website for a local business</p>
+                </div>
+             </div>
+
+
+             
+        </section>
+    </main>
+
+    <footer>
+        <p>@ 2024 My Portfolio. Follow me on
+            <a href="" target="_blank"></a>
+        </p>
+    </footer>
+
+
+
+
+    <script>
+        const themeToggleBtn=document.getElementById('themeToggle');
+        const body=document.body;
+        const header= document.querySelector('header');
+        const footer=document.querySelector('footer');
+        const themeIcon=themeToggleBtn.querySelector('i');
+      //  console.log(body.classList.contains('dark.mode'))
+        
+      function applyTheme(theme){
+            if(theme === 'dark mode'){
+                body.classList.add('dark-mode');
+                header.classList.add('dark-mode');
+
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun')
+            }else{
+                bocy.classList.remove('dark-mode');
+                header.classList.remove('dark-mode')
+            }
+      }
+      
+      themeToggleBtn.addEventListener('click',()=>{
+           /* body.classList.add('dark-mode');
+            header.classList.add('dark-mode');
+            footer.classList.add('dark-mode');
+            */
+
+            if(body.classList.contains('dark.mode')){
+                applyTheme('light-mode');
+            }else{
+                //console.log('there is no a class called')
+                applyTheme('dark-mode');
+            }
+        })
+    </script>
+</body>
+</html>

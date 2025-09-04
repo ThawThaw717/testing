@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(lightblue,lightgray);
+        }
+        .box{
+            border: 2px solid black;
+            width: 300px;
+            height: 300px;
+            border-radius: 8px;
+            position: relative;
+            background-color: white;
+        }
+        .ball{
+            width:60px;
+            height: 60px;
+            border-radius: 50%;
+            background:radial-gradient(rgb(218, 40, 150),rgb(216, 33, 146));
+            box-shadow: inset  -10px -15px 20px rgb(161, 39, 161),inset 5px 10px 20px rgb(218, 40, 150), 0px 10px 20px rgb(206, 133, 175);
+            position:absolute;
+            bottom:0;
+            left:0;
+            animation: moveBox 5s ease-in-out infinite;
+        }
+        @keyframes moveBox{
+            0%,100%{
+                bottom:0;
+                left: 0;
+                transform: scale(1);
+            }
+            25%{
+                bottom:200px;
+                transform: scale(1.2);
+            }
+            50%{
+                bottom:0;
+                left: 100%;
+                transform: translateX(-100%) scale(1);
+            }
+            75%{
+                bottom:200px;
+                transform: translateX(-100%) scale(1.2);
+            }
+           
+        }
+        .shadow{
+            position:absolute;
+            bottom:5px;
+            width:60px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgb(165, 159, 159);
+            animation: shadowMove 5s ease-in-out infinite;
+            opacity: 0.8;
+        }
+        @keyframes shadowMove{
+            0%,100%{
+                left:0;
+                transform:scale(1)
+            }
+            25%{
+                transform: scale(0.5);
+            }
+            50%{
+                left:100%;
+                transform: translateX(-100%) scale(1);
+            }
+            75%{
+                transform: translateX(-100%) scale(0.5);
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="ball"></div>
+        <div class="shadow"></div>
+    </div>
+</body>
+</html>

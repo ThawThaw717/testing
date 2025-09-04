@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Grid (FR Units)</title>
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 10px;
+            background-color: #f3e5f5;
+            padding: 10px;
+            border: 2px solid #8e24aa;
+            border-radius: 8px;
+        }
+
+        .grid-item {
+            background-color: #ab47bc;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .container{
+            background-color: lightgray;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap:10px;
+            padding:20px;
+            border-radius: 10px;
+            border: 2px solid blue;
+        }
+        .item{
+            background-color: blueviolet;
+            display: flex;
+            justify-content: center;
+            border-radius: 5px;
+            font-size: 25px;
+            color:white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Responsive Grid Using FR Units</h2>
+    <div class="grid-container">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2 (Takes 2x space)</div>
+        <div class="grid-item">3</div>
+    </div>
+
+
+    <h2>Responsive Grid Using FR Units</h2>
+    <div class="container">
+        <div class="item">1</div>
+        <div class="item">2(Takes 2x space)</div>
+        <div class="item">3</div>
+    </div>
+</body>
+</html>

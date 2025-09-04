@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+       body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: black;
+            text-transform: uppercase;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            font-size: 50px;
+       }
+       
+       .div1{
+            color:white;
+            position: fixed;
+            background-color: black;
+          
+       }
+       .div2{
+            color:orange;
+            position:relative;
+            top:200px;
+            animation:mymove 10s ease 1;
+            overflow: hidden;
+       }
+       @keyframes mymove{
+        0%{ top:0px;}
+        25%{ top:-100px;}
+        50%{top:--90px;}
+        75%{ top:-80px;}
+        100%{ top:0px;}
+       }
+    </style>
+</head>
+<body>
+   
+    <div class="container">
+    <div class="div1">
+        <p>Hello World</p><br>
+        <p>I'm a</p>
+    </div>    
+    <div class="div2">
+        <p>coder</p>
+        <p>developer</p>
+        <p>programmer</p>
+        <p>designer</p>
+    </div>
+    </div>
+</body>   
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="content">
+        <h1>Shopping List</h1>
+        <ul id="item-list" style="list-style-type: none;">
+            <li class="list-item">Milk</li>
+            <li class="list-item">Eggs</li>
+        </ul>
+        <div class="input-group">
+          <input type="text" id="item-input" placeholder="Add item..." />
+          <button id="add-btn"><i class="fa fa-cart-plus" aria-hidden="true"></i></button>
+          <button id="remove-btn"><i class="fa fa-trash" aria-hidden="true"></i></button>
+        </div>
+    </div>
+    <script> const input = document.getElementById('item-input'); const addBtn = document.getElementById('add-btn'); const removeBtn = document.getElementById('remove-btn'); const list = document.getElementById('item-list'); let editingItem = null; // Add or Update Item addBtn.addEventListener('click', () => { const value = input.value.trim(); if (value === '') return; if (editingItem) { editingItem.textContent = value; editingItem = null; // Change icon back to add addBtn.innerHTML = '<i class="fa fa-cart-plus" aria-hidden="true"></i>'; } else { const li = document.createElement('li'); li.textContent = value; li.classList.add('list-item'); list.appendChild(li); } input.value = ''; }); // Select item to edit list.addEventListener('click', (e) => { if (e.target.tagName === 'LI') { input.value = e.target.textContent; editingItem = e.target; // Change icon to edit addBtn.innerHTML = '<i class="fa fa-edit" aria-hidden="true"></i>'; } }); // Remove selected item removeBtn.addEventListener('click', () => { if (editingItem) { list.removeChild(editingItem); editingItem = null; input.value = ''; // Change icon back to add addBtn.innerHTML = '<i class="fa fa-cart-plus" aria-hidden="true"></i>'; } }); </script>
+</body>
+</html>

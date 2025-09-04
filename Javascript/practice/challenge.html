@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const student ={
+            name : "Jhon", 
+            grade: "G-12",
+            subjects: ["Maths", " English" , " Physics"],
+            introduce : function(){
+            console.log(` My name is ${this.name} and I am in ${this.grade}. `);
+            }
+        };
+        for ( let i=0 ; i< student.subjects.length; i++){
+            console.log (student.subjects[i]);
+        }
+        student.introduce();
+    </script>
+</body>
+</html>

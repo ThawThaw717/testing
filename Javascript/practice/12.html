@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Shopping List</h1>
+    <ul id="shopping-list">
+        <li>Milk</li>
+        <li>Eggs</li>
+        <li>Coffee</li>
+        <li>Bread</li>
+        
+    </ul>
+    <div class="input-group">
+        <input type="text" id="new-item" placeholder="Add a new item">
+        <button id="addButton">Add</button>
+        <button id="removeButton">Remove</button>
+    </div>
+    <script>
+        const shoppingList = document.getElementById('shopping-list');
+        const newItem = document.getElementById('new-item');
+        const addButton = document.getElementById('addButton');
+        const removeButton = document.querySelector('#removeButton');
+        let editedItem = null;
+
+        function makeEditableFun(li){
+            li.addEventListener('click',()=>{
+                    newItem.value = li.textContent;
+                    editedItem = li;
+                 })
+        }
+        addButton.addEventListener('click',()=>{
+            newItemValue= newItem.value.trim();
+           if(!newItemValue) return;
+            if(editedItem){ 
+               editedItem.textContent = newItemValue;
+               editedItem = null;
+
+            }else{
+                const li = document.createElement('li');
+                 li.textContent = newItemValue;
+
+                 makeEditableFun(li);
+                shoppingList.appendChild(li);
+
+            }
+            newItem.value="";
+         
+        })
+
+       const listItems= document.querySelectorAll('#shopping-list li');
+       
+       listItems.forEach(makeEditableFun)
+
+        removeButton.addEventListener('click',()=>{
+           const lastItem = shoppingList.lastElementChild;
+           if(lastItem){
+            shoppingList.removeChild(lastItem);
+           }
+        })
+        //trim() string.trim()
+
+        const name = " James ";
+        console.log(name);
+        console.log(name.trim());
+
+        
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+  <body>
+    <p class="intro">Hello</p>
+    <p class="intro">World</p>
+    <p>Not selected</p>
+
+    <script>
+      const elements = document.querySelectorAll(".intro");
+      elements.forEach(el => {
+        console.log(el.textContent);
+      });
+    </script>
+  </body>
+</html>

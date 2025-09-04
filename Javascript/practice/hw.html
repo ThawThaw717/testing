@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let  Num = [23, 55, 36, 25, 54, 143];
+        let max= Num[0]
+        for (let number of Num){
+            if(number>max){
+                max=number;
+            }
+        }
+        document.write(`maximun:  ${max} <br>`);
+
+        Num = [ 25, 54, 23, 55, 36,  143];
+        let min=Num[0];
+        for (let number of Num){
+            if(number<min){
+                min=number;
+            }
+        }
+    document.write(`minimun:  ${min}`);
+    </script>
+</body>
+</html>

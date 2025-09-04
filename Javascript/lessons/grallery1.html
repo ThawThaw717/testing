@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+    
+    /*
+    =============================================================
+            1. CSS variables for Theme Management
+    =============================================================
+    */
+    :root {
+
+        /*Light Theme Colors */
+        --color-bg-light: rgb(243, 243, 243);
+        --color-text-light:#333;
+        --color-header-bg-light:white;
+        --color-button-hover-light:#111;
+        --color-button-hover-text-light:white;
+
+        /* Font Sizes*/
+        --font-size-base:16px;
+        --font-size-large:2.5rem;
+        --font-size-medium:1.2rem;
+        --font-size-small:0.9rem;
+
+        /*Transition duration*/
+        --transition-duration: 0.3s;
+    }
+    
+    /*
+    =============================================================
+            2. Reset and Base Styles
+    =============================================================
+    */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: var(--color-bg-light);
+        color:var(--color-text-light);
+    }
+
+    /*
+    =============================================================
+            2. Header Styles
+    =============================================================
+    */
+
+    header {
+        background-color: var(--color-header-bg-light);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow:0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+    }
+
+    header h1 {
+        font-size: var(--font-size-large);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+    }
+
+    .header-control {
+        margin-top: 1rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    #searchBar {
+        border: 1px solid grey;
+        border-radius: 30px;
+        padding: 0.6rem 1.2rem;
+    }
+
+    #searchBar:focus {
+        outline: none;
+    }
+
+    #themeToggle {
+        border: none;
+        background: none;
+        font-size: 1.5rem;
+    }
+
+    nav ul{
+        list-style: none;
+        display: flex;
+        gap:1rem;
+        margin-top: 1rem;
+        justify-content: center;
+    }
+
+    nav .filter-btn{
+        border: none;
+        padding:0.6rem 1.2rem;
+        border-radius: 30px;
+        cursor: pointer;
+        display: flex;
+        align-content: center;
+        gap: 0.5rem;
+        font-size: var(--font-size-medium);
+        /*transition : background-color var(--transition-duration) color var(--transition-duration),transform var(--transition-duration);*/
+        transition: all 0.3s;
+    }
+
+    nav .filter-btn:hover{
+        background-color: var(--color-button-hover-light);
+        color: var(--color-button-hover-text-light);
+        transform: translateY(-3px);
+    }
+    </style>
+</head>
+<body>
+   <header>
+        <div class="header-container">
+            <h1><i class="fa-solid fa-code"></i>My Portfolio</h1>
+            <div class="header-control">
+                <input type="text" id="searchBar" placeholder="Search Projects...">
+                <button id="themeToggle" aria-label="Toggle Dark/Light Mode"><i class="fa-solid fa-moon"></i></button>
+            </div>
+            <nav>
+                <ul>
+                    <li><button class="filter-btn active" data-filter="all"><i class="fa-solid fa-table"></i>All</button></li>
+                    <li><button class="filter-btn active" data-filter="web"><i class="fa-solid fa-laptop-code"></i>Web Design</button></li>
+                    <li><button class="filter-btn active" data-filter="graphic"><i class="fa-solid fa-palette"></i>Graphic Design</button></li>
+                    <li><button class="filter-btn active" data-filter="photography"><i class="fa-solid fa-camera"></i></button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+</body>
+</html>

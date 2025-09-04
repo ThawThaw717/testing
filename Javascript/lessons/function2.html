@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 >Welcome to DOM! <span id="header"></span></h1>
+    <p>Let's see </p>
+    <button>Change Text</button>
+    <h1>Do you get it?</h1>
+
+    <script>
+        let header=document.getElementById("header");
+        header.innerHTML="Hello World";
+
+        let h1=document.getElementsByTagName("h1")[0];
+        h1.innerHTML="Welcome Uni";
+
+        let secondh1=document.getElementsByName('h1')[1];
+        secondh1.innerHTML="Yes I do";
+    </script>
+</body>
+</html>

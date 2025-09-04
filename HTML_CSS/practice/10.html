@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            height: 100vh;
+            background-color: brown;
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            overflow: hidden;
+        }
+        header{
+            margin:6.25em auto;
+            height: 2.6em;
+            overflow: hidden;
+            width:100%;
+        }
+        ul,li{
+            height: 13.5em;
+            width:100%;
+        }
+        li{
+            height: 1em !important;
+            font-size: 3em;
+            text-transform: uppercase;
+            width:100%;
+        }
+        .txt{
+            animation: scroll-auto 5s ease-in-out 1;
+
+        }
+        @keyframes scroll-auto{
+            0%,20%{
+                transform: translate(0px, -12.50em)
+            }
+            20%,40%{
+                transform: translate(0px, -9.375em)
+            }
+            40%,60%{
+                transform: translate(0px, -6.44em)
+            }
+            60%,80%{
+                transform: translate(0px, -3.44em)
+            }
+            80%,100%{
+                transform: translate(0px, -0.315em)
+            }
+            100%,0%{
+                transform: translate(0px, -1.50em)
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <ul class="txt">
+        <li>One</li>
+        <li>Two</li>
+        <li>Three</li>
+        <li>Four</li>
+        </ul>
+    </header>
+</body>
+</html>

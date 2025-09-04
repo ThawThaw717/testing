@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            background-color:white;
+            width: 100px;
+            height: 100px;
+            border-radius: 5px;
+        }
+ 
+    </style>
+</head>
+<body>
+    <div class="box" id="box1" onclick="randomBox('box1')" style="background-color: violet;"></div>
+    <div class="box" id="box2" onclick="randomBox('box2')" style="background-color: green;"></div>
+    <div class="box" id="box3" onclick="randomBox('box3')" style="background-color: red;"></div>
+    <div class="box" id="box4" onclick="randomBox('box4')" style="background-color: blue;"></div>
+    <div class="box" id="box5" onclick="randomBox('box5')" style="background-color: pink;"></div>
+    <script>
+        
+       function getRandomColor(){
+            const letters="0123456789ABCDEF";
+            let color ="#";
+            for (let i=0 ; i<6 ; i++) {
+                color += letters[Math.floor(Math.random()*16)];
+            }
+            return color;
+                
+       
+       }
+        function randomStyle(){
+            return{
+                
+                top: `${Math.random()* 600}px`,
+                left: `${Math.random()*600}px`,
+                transform: `rotate(${Math.random()*360}deg)`,
+                backgroundColor:getRandomColor()
+            }
+        }
+
+        function randomBox(id){
+            const style= randomStyle()
+            const box= document.getElementById(id)
+            box.style.position="absolute";
+            box.style.top=style.top;
+            box.style.left=style.left;
+            box.style.transform=style.transform;
+            box.style.backgroundColor=style.backgroundColor;
+
+           
+        }
+
+        
+    </script>
+</body>
+</html>
